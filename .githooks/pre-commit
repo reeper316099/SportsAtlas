@@ -1,0 +1,5 @@
+#!/bin/sh
+# Blocks real data and secrets before they reach git history.
+set -e
+python3 scripts/guard.py
+gitleaks git --staged --redact --no-banner --config .gitleaks.toml

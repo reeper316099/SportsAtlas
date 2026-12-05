@@ -1,0 +1,32 @@
+/* Design tokens. #BE0000 is Utah Red from brand.utah.edu (colors only, never logos). */
+:root {
+  --bg: #0e0f12;
+  --surface: #17191e;
+  --surface-2: #20232a;
+  --border: #2c303a;
+  --text: #f3f4f6;
+  --text-muted: #a3a9b5;
+  --primary: #be0000;
+  --primary-text: #ff6b6b;
+  --secondary: #2b2f38;
+  --accent: #f5c542;
+  --success: #2fbf71;
+  --warning: #f5a623;
+  --danger: #ff4d4d;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --radius: 14px;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+}
+
+footer {
+  color: var(--text-muted);
+}
