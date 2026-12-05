@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-import parse
 import pytest
 from hypothesis import given
 from hypothesis import strategies as st
+
+import parse
 from jsonutil import DataError, Row
 from vocab import PLAY_TYPES, Unmapped
 

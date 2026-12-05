@@ -5,8 +5,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import fetch
 import pytest
+
+import fetch
 
 KEY = "not-a-real-key-" + "x" * 20
 

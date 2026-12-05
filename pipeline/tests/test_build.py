@@ -8,11 +8,11 @@ import json
 from pathlib import Path
 
 import pytest
+
+import build
 from jsonutil import Row, as_row, as_rows
 from validate import DEMO_TEAM, validate
 from vocab import Unmapped
-
-import build
 
 
 def demo() -> Row:
