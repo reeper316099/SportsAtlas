@@ -163,6 +163,7 @@ No fonts are bundled yet.
 | Package | Version | License | Copyright |
 |---|---|---|---|
 | ast_serialize | 0.13.1 | MIT | see package |
+| hypothesis | 6.170.28 | MPL-2.0 | see package |
 | iniconfig | 2.3.1 | MIT | see package |
 | librt | 0.17.0 | MIT | see package |
 | mypy | 2.4.1 | MIT | see package |
@@ -173,4 +174,5 @@ No fonts are bundled yet.
 | Pygments | 2.21.0 | BSD-2-Clause | see package |
 | pytest | 9.2.0 | MIT | see package |
 | ruff | 0.17.6 | MIT | see package |
+| sortedcontainers | 2.4.0 | Apache Software License | see package |
 | typing_extensions | 4.16.0 | PSF-2.0 | see package |
