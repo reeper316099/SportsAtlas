@@ -1,0 +1,605 @@
+{
+  "id": "football",
+  "name": "American football",
+  "tagline": "Move the ball 10 yards in four tries, and keep going until you score.",
+  "levelCovered": "NCAA college football, 2026 rules. NFL rules differ in places.",
+  "lastVerified": "2026-12-05",
+  "sources": [
+    {
+      "id": "rb",
+      "title": "2026 NCAA Football Rules and Interpretations",
+      "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/football/rules/PRMFB_RulesBook.pdf",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "goal": {
+    "title": "The goal",
+    "text": "Two teams of up to 11 players try to score more points than each other. The [[offense]] has the ball and moves it toward the other team's goal line. The [[defense]] tries to stop them and take the ball away.",
+    "refs": [
+      {
+        "source": "rb",
+        "where": "Rule 1-1"
+      }
+    ]
+  },
+  "howItWorks": [
+    {
+      "title": "Downs and the line to gain",
+      "text": "The offense gets four tries, called [[down|downs]], to move 10 yards. Make it and you earn a [[first-down|first down]]: four new tries. The spot you must reach is the [[line-to-gain|line to gain]]. If the goal line is closer than 10 yards, it is [[goal-to-go|goal to go]].",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 5-1-1 and 5-1-2"
+        }
+      ]
+    },
+    {
+      "title": "How a play starts and ends",
+      "text": "Most plays start with a [[snap]] from the [[line-of-scrimmage|line of scrimmage]]. A play ends when the ball carrier is stopped, steps out of bounds, or touches the ground with anything but a hand or foot, even if nobody knocked them there. A pass that hits the ground uncaught also ends the play.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 4-1-3, 7-1-1 and 7-3-7"
+        }
+      ]
+    },
+    {
+      "title": "A drive",
+      "text": "A drive is one team's turn with the ball. It ends with a score, a [[punt]], a [[turnover]], a failed fourth down, or the end of a half.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 5-1-1 and 5-1-4"
+        }
+      ]
+    },
+    {
+      "title": "Running and passing",
+      "text": "The offense can run with the ball or throw it. It gets one [[forward-pass|forward pass]] per play, thrown from at or behind the line of scrimmage. An [[incomplete-pass|incomplete pass]] brings the ball back to where the play began.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 7-3-1 and 7-3-7"
+        }
+      ]
+    },
+    {
+      "title": "Kicking",
+      "text": "Each half starts with a [[kickoff]]. A [[touchdown]] or [[field-goal|field goal]] is followed by another kickoff from the team that scored. On fourth down a team often punts to push the opponent farther back.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 3-1-1, 6-1-1, 8-3-6 and 8-4-2"
+        }
+      ]
+    },
+    {
+      "title": "The clock",
+      "text": "A game has four quarters of 15 minutes, with a 20-minute halftime in the regular season. Teams switch ends after the first and third quarters. The clock stops often, so games last much longer than 60 minutes.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 3-1-2 and 3-2-1"
+        }
+      ]
+    },
+    {
+      "title": "The play clock",
+      "text": "The offense must start each play before the play clock reaches zero. It counts from 40 seconds after most plays, or 25 seconds after stoppages such as a score or a timeout.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 3-2-4 and 3-4-2"
+        }
+      ]
+    },
+    {
+      "title": "Timeouts and late-game clock",
+      "text": "Each team has three [[timeout|timeouts]] per half. With two minutes left in the second and fourth quarters there is an extra [[two-minute-timeout|Two-Minute Timeout]]. After it, the clock also stops briefly on first downs, and stays stopped until the next snap when a runner goes out of bounds. Both make comebacks possible.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 3-3-2, 3-3-4 and 3-3-5"
+        }
+      ]
+    },
+    {
+      "title": "Overtime",
+      "text": "A tie goes to [[overtime]]. Each team gets a turn starting at the opponent's 25-yard line. From the second overtime, a touchdown must be followed by a two-point try. From the third, each turn is a single two-point try from the 3-yard line.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 3-1-3"
+        }
+      ]
+    }
+  ],
+  "scoring": [
+    {
+      "name": "Touchdown",
+      "points": 6,
+      "how": "Carry the ball across the goal line, or catch it in the [[end-zone|end zone]].",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 8-1-1 and 8-2-1"
+        }
+      ]
+    },
+    {
+      "name": "Field goal",
+      "points": 3,
+      "how": "Kick the ball over the crossbar and between the uprights during a play from scrimmage.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 8-1-1 and 8-4-1"
+        }
+      ]
+    },
+    {
+      "name": "Safety",
+      "points": 2,
+      "how": "The defense scores when the ball is ruled dead behind the offense's own goal line and the offense is responsible for it being there. The team that gave up the safety then kicks the ball away from its own 20.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 8-1-1, 8-5-1 and 8-5-2"
+        }
+      ]
+    },
+    {
+      "name": "Extra point (kick try)",
+      "points": 1,
+      "how": "After a touchdown, kick the ball through the uprights. This [[try]] starts at or behind the 3-yard line.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 8-1-1 and 8-3-2"
+        }
+      ]
+    },
+    {
+      "name": "Two-point try",
+      "points": 2,
+      "how": "After a touchdown, run or pass the ball into the end zone again instead of kicking.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 8-1-1 and 8-3-1"
+        }
+      ]
+    }
+  ],
+  "fieldOrCourt": {
+    "description": "The field is 100 yards between the goal lines, with a 10-yard [[end-zone|end zone]] at each end, and is 160 feet wide. Short marks called [[hash-marks|hash marks]] run down the field 60 feet in from each sideline. A goalpost stands on each end line: its crossbar is 10 feet high and its uprights are 18 feet 6 inches apart.",
+    "diagramId": "football-field",
+    "refs": [
+      {
+        "source": "rb",
+        "where": "Rules 1-2-1 and 1-2-5; Appendix D"
+      }
+    ]
+  },
+  "positions": [
+    {
+      "name": "Quarterback (QB)",
+      "job": "Leads the offense: takes the snap, then hands off, throws or runs.",
+      "where": "Just behind the middle of the offensive line."
+    },
+    {
+      "name": "Running back",
+      "job": "Takes handoffs and runs, catches short passes, and blocks.",
+      "where": "Behind or beside the quarterback."
+    },
+    {
+      "name": "Wide receiver",
+      "job": "Runs routes to get open and catch passes.",
+      "where": "Spread toward the sidelines."
+    },
+    {
+      "name": "Tight end",
+      "job": "A mix of blocker and receiver.",
+      "where": "At or near the end of the offensive line."
+    },
+    {
+      "name": "Offensive linemen",
+      "job": "Block for runners and protect the quarterback. They usually may not catch passes.",
+      "where": "On the line of scrimmage, around the ball."
+    },
+    {
+      "name": "Defensive linemen",
+      "job": "Fight the offensive linemen to stop runs and pressure the quarterback.",
+      "where": "Across the line of scrimmage from the blockers."
+    },
+    {
+      "name": "Linebackers",
+      "job": "Tackle runners, cover receivers and sometimes rush the quarterback.",
+      "where": "A few yards behind the defensive line."
+    },
+    {
+      "name": "Cornerbacks",
+      "job": "Cover wide receivers.",
+      "where": "Opposite the receivers, near the sidelines."
+    },
+    {
+      "name": "Safeties",
+      "job": "The last line of defense against long plays.",
+      "where": "Deepest on defense."
+    },
+    {
+      "name": "Kicker and punter",
+      "job": "The kicker handles kickoffs, field goals and extra points. The punter punts.",
+      "where": "On the field for kicking plays."
+    }
+  ],
+  "keyRules": [
+    {
+      "title": "Catching a pass",
+      "text": "A receiver must get firm control before the ball touches the ground, touch the ground inbounds with some part of the body, and hold on long enough to do something with it. In college, one foot inbounds can be enough.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 2-4-3"
+        }
+      ]
+    },
+    {
+      "title": "Interceptions and fumbles",
+      "text": "An [[interception]] is a defender catching a pass. A [[fumble]] is a ball carrier losing the ball. If the other team ends up with it, that is a [[turnover]].",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 2-4-3 and 2-11"
+        }
+      ]
+    },
+    {
+      "title": "Fourth down",
+      "text": "On fourth down, a team that does not reach the line to gain gives up the ball. So it usually chooses: go for it, punt, or try a field goal.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 5-1-1"
+        }
+      ]
+    },
+    {
+      "title": "Touchback",
+      "text": "When a kick ends up dead in the end zone in certain ways, the receiving team simply starts from a set spot, called a [[touchback]]: its 25-yard line after a [[free-kick|free kick]], otherwise its 20.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 8-6-1 and 8-6-2"
+        }
+      ]
+    },
+    {
+      "title": "Fair catch",
+      "text": "A kick returner can signal for a [[fair-catch|fair catch]] and catch the ball without a return. On a kickoff fair caught inside its own 25, the receiving team starts at the 25.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 6-5-1"
+        }
+      ]
+    },
+    {
+      "title": "Kickoffs out of bounds",
+      "text": "The kicking team is penalized if its kickoff goes out of bounds without the receiving team touching it.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 6-2-1"
+        }
+      ]
+    },
+    {
+      "title": "Seven on the line",
+      "text": "The offense needs enough players on the line of scrimmage: with 11 players, no more than four may line up in the backfield.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 1-1-1 and 7-1-4"
+        }
+      ]
+    }
+  ],
+  "commonPenaltiesOrViolations": [
+    {
+      "name": "False start",
+      "what": "An offensive player moves in a way that fakes the start of the play.",
+      "consequence": "5 yards, and the play does not happen.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 7-1-2"
+        }
+      ]
+    },
+    {
+      "name": "Offside",
+      "what": "A defender is across the [[neutral-zone|neutral zone]] at the snap, or commits certain early actions.",
+      "consequence": "5 yards.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 2-18-2 and 7-1-5"
+        }
+      ]
+    },
+    {
+      "name": "Delay of game",
+      "what": "The play clock reaches zero before the ball is put in play.",
+      "consequence": "5 yards.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 3-4-2"
+        }
+      ]
+    },
+    {
+      "name": "Holding (offense)",
+      "what": "A blocker illegally grabs or restrains a defender.",
+      "consequence": "10 yards.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 9-3-3"
+        }
+      ]
+    },
+    {
+      "name": "Holding (defense)",
+      "what": "A defender illegally grabs or restrains an opponent.",
+      "consequence": "10 yards, usually with an automatic first down.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 9-3-4"
+        }
+      ]
+    },
+    {
+      "name": "Block in the back",
+      "what": "A player blocks an opponent who is not carrying the ball from behind.",
+      "consequence": "10 yards.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 9-3-5"
+        }
+      ]
+    },
+    {
+      "name": "Defensive pass interference",
+      "what": "A defender uses contact to stop a receiver from having a chance at a catchable pass.",
+      "consequence": "Automatic first down. The ball goes to the spot of the foul if that is under 15 yards downfield, otherwise 15 yards ahead. Goal-line cases have extra limits.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 7-3-8"
+        }
+      ]
+    },
+    {
+      "name": "Offensive pass interference",
+      "what": "A receiver or other offensive player illegally interferes with a defender on a pass play downfield.",
+      "consequence": "10 yards (changed for 2026).",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 7-3-8; 2026 rule changes"
+        }
+      ]
+    },
+    {
+      "name": "Intentional grounding",
+      "what": "A passer under pressure throws the ball away illegally to avoid losing time or yards.",
+      "consequence": "Loss of the down, with the ball at the spot of the foul.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 7-3-2; Appendix G"
+        }
+      ]
+    },
+    {
+      "name": "Face mask",
+      "what": "A player grabs an opponent's face mask or helmet opening and twists, turns or pulls it.",
+      "consequence": "15 yards, with an automatic first down when the defense did it.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 9-1-8; Appendix G"
+        }
+      ]
+    },
+    {
+      "name": "Roughing the passer",
+      "what": "A defender hits the quarterback unnecessarily after the ball has clearly been thrown.",
+      "consequence": "15 yards and an automatic first down.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 9-1-9"
+        }
+      ]
+    },
+    {
+      "name": "Targeting",
+      "what": "A player takes aim and hits with the top of the helmet, or hits a defenseless player in the head or neck area.",
+      "consequence": "15 yards, and the player is removed from the game. Repeat offenses in a season bring longer bans.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 9-1-3 and 9-1-4"
+        }
+      ]
+    }
+  ],
+  "howToWatch": [
+    "Before each play, read the down and distance. \"3rd and 2\" and \"3rd and 12\" call for very different plays.",
+    "Watch the [[line-to-gain|line to gain]]. TV broadcasts often draw it on the field.",
+    "Third down is the tension point: stop it and the defense usually gets the ball back.",
+    "Look at the offensive and defensive lines right after the snap. Plays are often won there.",
+    "Near the end of each half, watch the clock and the timeouts each team has left.",
+    "When a yellow flag is thrown, wait for the referee's announcement. The other team may be able to decline the penalty.",
+    "[[turnover|Turnovers]] swing games, so notice who is protecting the ball."
+  ],
+  "quiz": [
+    {
+      "prompt": "How many downs does the offense get to gain 10 yards?",
+      "choices": [
+        "Three",
+        "Four",
+        "Five"
+      ],
+      "answer": 1,
+      "explanation": "A series is up to four downs."
+    },
+    {
+      "prompt": "How many points is a touchdown worth, before the try?",
+      "choices": [
+        "6",
+        "7",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "A touchdown is 6. The try afterward can add 1 or 2."
+    },
+    {
+      "prompt": "It is 3rd and 7 and the offense gains 7 yards. What happens?",
+      "choices": [
+        "Fourth down",
+        "A new first down",
+        "A punt"
+      ],
+      "answer": 1,
+      "explanation": "Reaching the line to gain earns a new set of downs."
+    },
+    {
+      "prompt": "Who gets the points on a safety?",
+      "choices": [
+        "The offense",
+        "The defense",
+        "Neither team"
+      ],
+      "answer": 1,
+      "explanation": "The defense gets 2 points."
+    },
+    {
+      "prompt": "A runner's knee touches the ground with no defender near, in a college game. Can the runner keep going?",
+      "choices": [
+        "Yes, until tackled",
+        "No, the ball is dead"
+      ],
+      "answer": 1,
+      "explanation": "In college, touching the ground with anything but a hand or foot ends the play."
+    },
+    {
+      "prompt": "What is an interception?",
+      "choices": [
+        "A defender catches a pass",
+        "A pass hits the ground",
+        "A kick is blocked"
+      ],
+      "answer": 0,
+      "explanation": "The defense catches the ball, which is a turnover."
+    },
+    {
+      "prompt": "How many timeouts does each team get per half?",
+      "choices": [
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "answer": 1,
+      "explanation": "Three per half."
+    },
+    {
+      "prompt": "Where does each team start its turn in overtime?",
+      "choices": [
+        "Its own 25",
+        "The opponent's 25",
+        "Midfield"
+      ],
+      "answer": 1,
+      "explanation": "Each turn starts at the opponent's 25-yard line."
+    }
+  ],
+  "cheatSheet": [
+    {
+      "heading": "Basics",
+      "lines": [
+        "Up to 11 players a side",
+        "4 downs to gain 10 yards",
+        "4 quarters x 15:00; 20:00 halftime (regular season)",
+        "3 timeouts per half; Two-Minute Timeout in Q2 and Q4"
+      ]
+    },
+    {
+      "heading": "Points",
+      "lines": [
+        "Touchdown 6",
+        "Field goal 3",
+        "Safety 2",
+        "Try: kick 1, run or pass 2"
+      ]
+    },
+    {
+      "heading": "Field",
+      "lines": [
+        "100 yards + two 10-yard end zones",
+        "160 feet wide",
+        "Crossbar 10 feet high"
+      ]
+    },
+    {
+      "heading": "5 yards",
+      "lines": [
+        "False start",
+        "Offside",
+        "Delay of game"
+      ]
+    },
+    {
+      "heading": "10 yards",
+      "lines": [
+        "Holding",
+        "Block in the back",
+        "Offensive pass interference"
+      ]
+    },
+    {
+      "heading": "15 yards and more",
+      "lines": [
+        "Face mask",
+        "Roughing the passer",
+        "Targeting (player removed)",
+        "Defensive pass interference: spot foul up to 15, first down"
+      ]
+    },
+    {
+      "heading": "Reading plays",
+      "lines": [
+        "3rd & 7 = third down, 7 yards to go",
+        "UTAH 32 = the ball is on Utah's 32-yard line",
+        "QB = quarterback"
+      ]
+    }
+  ],
+  "funFacts": [
+    {
+      "title": "An old code",
+      "text": "The rule book still opens with the Football Code, a statement of sportsmanship first introduced in 1916.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Points of Emphasis"
+        }
+      ]
+    }
+  ]
+}

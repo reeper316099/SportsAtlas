@@ -1,0 +1,248 @@
+[
+  {
+    "id": "offense",
+    "term": "Offense",
+    "definition": "The team that has the ball and is trying to score.",
+    "example": "The offense lines up for first down.",
+    "aliases": []
+  },
+  {
+    "id": "defense",
+    "term": "Defense",
+    "definition": "The team trying to stop the offense.",
+    "example": "The defense forces a punt.",
+    "aliases": []
+  },
+  {
+    "id": "down",
+    "term": "Down",
+    "definition": "One try to move the ball. The offense gets four in a series.",
+    "example": "\"2nd and 5\" means second down with 5 yards to go.",
+    "aliases": [
+      "downs"
+    ]
+  },
+  {
+    "id": "first-down",
+    "term": "First down",
+    "definition": "The first of four new downs, earned by reaching the line to gain.",
+    "example": "A 12-yard catch on 3rd and 7 is a first down.",
+    "aliases": [
+      "1ST DOWN",
+      "moving the chains"
+    ]
+  },
+  {
+    "id": "line-to-gain",
+    "term": "Line to gain",
+    "definition": "The spot the offense must reach for a new first down, usually 10 yards ahead.",
+    "example": "The line to gain is the 45.",
+    "aliases": []
+  },
+  {
+    "id": "goal-to-go",
+    "term": "Goal to go",
+    "definition": "When the goal line is the line to gain, so only a touchdown moves things along.",
+    "example": "\"1st and goal\" from the 8.",
+    "aliases": []
+  },
+  {
+    "id": "line-of-scrimmage",
+    "term": "Line of scrimmage",
+    "definition": "The imaginary line through the ball where a play begins.",
+    "example": "The runner was stopped behind the line of scrimmage.",
+    "aliases": []
+  },
+  {
+    "id": "neutral-zone",
+    "term": "Neutral zone",
+    "definition": "The strip the length of the ball between the two lines before the snap.",
+    "example": "A defender jumped into the neutral zone.",
+    "aliases": []
+  },
+  {
+    "id": "snap",
+    "term": "Snap",
+    "definition": "Handing or passing the ball backward from its spot to start a play.",
+    "example": "The quarterback takes the snap.",
+    "aliases": []
+  },
+  {
+    "id": "forward-pass",
+    "term": "Forward pass",
+    "definition": "A throw toward the opponent's goal line.",
+    "example": "One forward pass is allowed per play.",
+    "aliases": []
+  },
+  {
+    "id": "incomplete-pass",
+    "term": "Incomplete pass",
+    "definition": "A forward pass nobody catches legally; the ball returns to where the play began.",
+    "example": "The pass hit the grass: incomplete.",
+    "aliases": []
+  },
+  {
+    "id": "interception",
+    "term": "Interception",
+    "definition": "A defender catching a pass.",
+    "example": "The safety made an interception.",
+    "aliases": [
+      "pick"
+    ]
+  },
+  {
+    "id": "fumble",
+    "term": "Fumble",
+    "definition": "A ball carrier losing hold of the ball.",
+    "example": "The hit caused a fumble.",
+    "aliases": []
+  },
+  {
+    "id": "turnover",
+    "term": "Turnover",
+    "definition": "Losing the ball to the other team by an interception or a lost fumble. Failing on fourth down is called a turnover on downs.",
+    "example": "Three turnovers cost them the game.",
+    "aliases": [
+      "TURNOVER ON DOWNS"
+    ]
+  },
+  {
+    "id": "sack",
+    "term": "Sack",
+    "definition": "Tackling the quarterback behind the line of scrimmage while they are trying to pass.",
+    "example": "A sack for a loss of 8.",
+    "aliases": []
+  },
+  {
+    "id": "punt",
+    "term": "Punt",
+    "definition": "Dropping the ball and kicking it away, usually on fourth down.",
+    "example": "They punt from their own 30.",
+    "aliases": []
+  },
+  {
+    "id": "field-goal",
+    "term": "Field goal",
+    "definition": "A kick through the uprights worth 3 points.",
+    "example": "A 40-yard field goal.",
+    "aliases": []
+  },
+  {
+    "id": "kickoff",
+    "term": "Kickoff",
+    "definition": "A free kick that starts each half and follows most scores.",
+    "example": "The kickoff went into the end zone.",
+    "aliases": []
+  },
+  {
+    "id": "free-kick",
+    "term": "Free kick",
+    "definition": "A kick from a set line with both teams held back at the start, such as a kickoff.",
+    "example": "After a safety, play resumes with a free kick.",
+    "aliases": []
+  },
+  {
+    "id": "touchdown",
+    "term": "Touchdown",
+    "definition": "Getting the ball into the opponent's end zone, worth 6 points.",
+    "example": "A 20-yard touchdown run.",
+    "aliases": [
+      "TD"
+    ]
+  },
+  {
+    "id": "try",
+    "term": "Try",
+    "definition": "The bonus chance after a touchdown: kick for 1 point, or run or pass for 2.",
+    "example": "The try was good.",
+    "aliases": [
+      "extra point",
+      "PAT",
+      "two-point conversion"
+    ]
+  },
+  {
+    "id": "end-zone",
+    "term": "End zone",
+    "definition": "The 10-yard scoring area at each end of the field.",
+    "example": "Caught in the end zone.",
+    "aliases": []
+  },
+  {
+    "id": "hash-marks",
+    "term": "Hash marks",
+    "definition": "Short lines running down the field; every snap is placed on or between them.",
+    "example": "The ball is on the left hash.",
+    "aliases": []
+  },
+  {
+    "id": "touchback",
+    "term": "Touchback",
+    "definition": "The ball is dead in the end zone with no score, and play restarts from a set yard line.",
+    "example": "Touchback; they start at the 25.",
+    "aliases": []
+  },
+  {
+    "id": "fair-catch",
+    "term": "Fair catch",
+    "definition": "A returner's signal to catch a kick without running it back.",
+    "example": "The returner called for a fair catch.",
+    "aliases": []
+  },
+  {
+    "id": "penalty",
+    "term": "Penalty",
+    "definition": "The punishment for breaking a rule, usually yards. The offended team can often decline it.",
+    "example": "Penalty on the offense: holding.",
+    "aliases": [
+      "PENALTY",
+      "flag"
+    ]
+  },
+  {
+    "id": "no-play",
+    "term": "No play",
+    "definition": "The down does not count, usually because a penalty is accepted and the down is repeated.",
+    "example": "\"NO PLAY\" after a false start.",
+    "aliases": []
+  },
+  {
+    "id": "overturned",
+    "term": "Overturned",
+    "definition": "Video review changed the call made on the field.",
+    "example": "The catch was overturned.",
+    "aliases": []
+  },
+  {
+    "id": "timeout",
+    "term": "Timeout",
+    "definition": "A stop in the clock. Each team can call three per half.",
+    "example": "They used their last timeout.",
+    "aliases": []
+  },
+  {
+    "id": "two-minute-timeout",
+    "term": "Two-Minute Timeout",
+    "definition": "An automatic stop with two minutes left in the second and fourth quarters.",
+    "example": "Play resumes after the Two-Minute Timeout.",
+    "aliases": []
+  },
+  {
+    "id": "overtime",
+    "term": "Overtime",
+    "definition": "Extra turns used to break a tie.",
+    "example": "The game went to overtime.",
+    "aliases": [
+      "OT"
+    ]
+  },
+  {
+    "id": "quarterback",
+    "term": "Quarterback",
+    "definition": "The player who leads the offense and throws most passes.",
+    "example": "The QB hands off.",
+    "aliases": [
+      "QB"
+    ]
+  }
+]

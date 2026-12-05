@@ -45,8 +45,9 @@ def copyright_line(text: str) -> str:
 def go_rows() -> list[tuple[str, str, str, str]]:
     """List Go modules used by the app and its tests on this operating system."""
     template = "{{with .Module}}{{if not .Main}}{{.Path}}\t{{.Version}}\t{{.Dir}}{{end}}{{end}}"
+    packages = [".", "./cmd/...", "./content/...", "./internal/..."]
     output = subprocess.run(
-        ["go", "list", "-deps", "-test", "-f", template, ".", "./cmd/...", "./internal/..."],
+        ["go", "list", "-deps", "-test", "-f", template, *packages],
         cwd=ROOT,
         check=True,
         capture_output=True,
