@@ -85,6 +85,12 @@ func (a *App) Game(id int) (views.Game, error) {
 	return game, nil
 }
 
+// Highlights returns the season highlights board.
+func (a *App) Highlights() []views.Card { return views.NewHighlights(a.season) }
+
+// Players returns the team's players and their numbers.
+func (a *App) Players() []views.Player { return views.NewPlayers(a.season) }
+
 // Search finds glossary terms.
 func (a *App) Search(query string) []guide.Hit {
 	if hits := guide.Search(a.guides, query); hits != nil {

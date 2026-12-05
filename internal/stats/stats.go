@@ -44,8 +44,8 @@ type Record struct {
 	Wins             int    `json:"wins"`
 	Losses           int    `json:"losses"`
 	Ties             int    `json:"ties"`
-	ConferenceWins   int    `json:"conferenceeWins"`
-	ConferenceLosses int    `json:"conferenceeLosses"`
+	ConferenceWins   int    `json:"conferenceWins"`
+	ConferenceLosses int    `json:"conferenceLosses"`
 	PointsFor        int    `json:"pointsFor"`
 	PointsAgainst    int    `json:"pointsAgainst"`
 	Games            int    `json:"games"`

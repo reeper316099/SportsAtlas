@@ -560,6 +560,7 @@ main h2 {
 
 .tiles {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 16px;
 }
@@ -674,4 +675,81 @@ main h2 {
   margin: 4px 0 0;
   font-size: 12px;
   color: #d5d9e4;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.highlight {
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid #be0000;
+  border-radius: 16px;
+}
+
+.highlight h3 {
+  margin: 0;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.highlight p {
+  margin: 4px 0;
+}
+
+.highlight .big {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.highlight summary {
+  margin-top: 8px;
+  cursor: pointer;
+  color: var(--primary-text);
+}
+
+.highlight ul {
+  padding-left: 18px;
+  font-size: 12px;
+}
+
+.moment {
+  display: block;
+  width: 100%;
+  margin-bottom: 4px;
+  text-align: left;
+  font-size: 12px;
+}
+
+.guide-lite {
+  padding: 10px 14px;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+th[scope="row"] {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.nav-heading {
+  margin: 10px 8px 2px;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.collapsed .nav-heading {
+  display: none;
 }

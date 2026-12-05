@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 // drive plays one possession and returns where the next team starts (yards to its goal).
 func (s *sim) drive(offense string, start int) (next int) {
@@ -37,12 +40,14 @@ func (s *sim) drive(offense string, start int) (next int) {
 			box.turnovers++
 			if kind == "Interception" {
 				box.passAtt++
+				s.credit(offense, kind, 0, false)
 			}
 			s.record(offense, kind, text, down, distance, toGoal, 0, false)
 			result = map[string]string{"Interception": "INT", "Fumble Recovery (Opponent)": "FUMBLE"}[kind]
 			next = clamp(100-toGoal, 1, 99)
 		default:
 			converted := gained >= distance
+			rolled := gained
 			s.countDown(box, down, converted)
 			if gained >= toGoal {
 				gained = toGoal
@@ -50,10 +55,10 @@ func (s *sim) drive(offense string, start int) (next int) {
 				touchdown := "Rushing Touchdown"
 				if kind == "Pass Reception" {
 					touchdown = "Passing Touchdown"
-					box.passTD++
-				} else {
-					box.rushTD++
 				}
+				// The run or catch was cut short at the goal line, so the text must say so too.
+				text = strings.Replace(text, fmt.Sprintf("for %d yds", rolled), fmt.Sprintf("for %d yds", gained), 1)
+				s.credit(offense, kind, gained, true)
 				s.addYards(box, kind, gained)
 				box.firstDowns++
 				s.record(offense, touchdown, text+" for a TD (kick good)", down, distance, toGoal, gained, true)
@@ -62,6 +67,7 @@ func (s *sim) drive(offense string, start int) (next int) {
 				break
 			}
 			s.addYards(box, kind, gained)
+			s.credit(offense, kind, gained, false)
 			s.record(offense, kind, text, down, distance, toGoal, gained, false)
 			toGoal -= gained
 			switch {
@@ -102,12 +108,11 @@ func (s *sim) drive(offense string, start int) (next int) {
 // kick handles fourth down with either a field goal try or a punt.
 func (s *sim) kick(offense string, toGoal, distance int) (result string, next int) {
 	s.tick(s.between(6, 12))
-	box := s.box[offense]
 	if toGoal <= 35 {
 		kicker := s.player(offense, "K")
 		if s.rng.IntN(4) != 0 {
 			s.addPoints(offense, 3)
-			box.fieldGoals++
+			s.count(offense, kicker, "kicking", "FG", 1)
 			s.record(offense, "Field Goal Good", fmt.Sprintf("%s %d yd FG GOOD", kicker, toGoal+17), 4, distance, toGoal, 0, true)
 			return "FG", 75
 		}
@@ -123,6 +128,7 @@ func (s *sim) kick(offense string, toGoal, distance int) (result string, next in
 func (s *sim) scrimmage(offense string, toGoal int) (gained int, kind, text string) {
 	roll := s.rng.IntN(100)
 	quarterback := s.player(offense, "QB")
+	s.passer = quarterback
 	switch {
 	case roll < 5:
 		yards := []int{-10, -5, 5, 10, 15}[s.rng.IntN(5)]
@@ -137,12 +143,14 @@ func (s *sim) scrimmage(offense string, toGoal int) (gained int, kind, text stri
 		return loss, "Sack", fmt.Sprintf("%s sacked for a loss of %d", quarterback, -loss)
 	case roll < 56:
 		yards := s.gain(toGoal)
-		return yards, "Rush", fmt.Sprintf("%s run for %d yds", s.player(offense, "RB"), yards)
+		s.rusher = s.player(offense, "RB")
+		return yards, "Rush", fmt.Sprintf("%s run for %d yds", s.rusher, yards)
 	case roll < 76:
 		return 0, "Pass Incompletion", quarterback + " pass incomplete"
 	default:
 		yards := s.gain(toGoal) + 4
-		return yards, "Pass Reception", fmt.Sprintf("%s pass complete to %s for %d yds", quarterback, s.player(offense, "WR"), yards)
+		s.receiver = s.player(offense, "WR")
+		return yards, "Pass Reception", fmt.Sprintf("%s pass complete to %s for %d yds", quarterback, s.receiver, yards)
 	}
 }
 

@@ -25,6 +25,9 @@ type sim struct {
 	plays, drives, wp     []obj
 	box                   map[string]*boxScore
 	driveNumber, playedIn int
+	tally                 map[statKey]int
+	passer, rusher        string // who took part in the latest snap
+	receiver              string
 }
 
 // boxScore accumulates one team's totals as plays happen.
@@ -33,7 +36,6 @@ type boxScore struct {
 	third, thirdMade, fourth, fourthMade         int
 	turnovers, penalties, penaltyYds, firstDowns int
 	possession                                   int
-	passTD, rushTD, fieldGoals                   int
 }
 
 // newSim prepares a game; the same seed always produces the same game.

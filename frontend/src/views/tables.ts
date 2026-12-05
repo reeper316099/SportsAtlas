@@ -43,7 +43,7 @@ export function drivesView(game: GameData): Node[] {
   ];
 }
 
-const statLabels: Record<string, string> = {
+export const statLabels: Record<string, string> = {
   firstDowns: "First downs",
   totalYards: "Total yards",
   netPassingYards: "Passing yards",

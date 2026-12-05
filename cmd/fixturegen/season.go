@@ -42,10 +42,13 @@ func players(name string) map[string][]string {
 			"RB": {"Blake Sample", "Casey Mock"},
 			"WR": {"Devon Fixture", "Ellis Stub", "Finley Test"},
 			"K":  {"Gray Placeholder"},
+			"LB": {"Harper Sample", "Indigo Mock"},
+			"DB": {"Jules Demo", "Kit Fixture"},
 		}
 	}
 	return map[string][]string{
 		"QB": {name + " QB"}, "RB": {name + " RB"}, "WR": {name + " WR"}, "K": {name + " K"},
+		"LB": {name + " LB"}, "DB": {name + " DB"},
 	}
 }
 
@@ -192,25 +195,10 @@ func (b *boxScore) stats(extraYards int) []obj {
 	return out
 }
 
-// playerBox gives one team's passing and scoring leaders for a game.
-func (s *sim) playerBox(name string) obj {
-	b := s.box[name]
-	leader := func(role string, value int) []obj {
-		return []obj{{"id": "p-" + role, "name": players(name)[role][0], "stat": fmt.Sprint(value)}}
-	}
-	return obj{"team": name, "categories": []obj{
-		{"name": "passing", "types": []obj{
-			{"name": "YDS", "athletes": leader("QB", b.passYds)},
-			{"name": "TD", "athletes": leader("QB", b.passTD)},
-		}},
-		{"name": "kicking", "types": []obj{{"name": "FG", "athletes": leader("K", b.fieldGoals)}}},
-	}}
-}
-
 // roster lists the invented players of the fake team.
 func roster() []obj {
 	var out []obj
-	positions := []string{"K", "QB", "RB", "WR"}
+	positions := []string{"K", "QB", "RB", "WR", "LB", "DB"}
 	number := 1
 	for _, position := range positions {
 		for _, full := range players(team)[position] {

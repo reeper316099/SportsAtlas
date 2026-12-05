@@ -22,8 +22,11 @@ function gameCard(game: Game): HTMLElement {
 export function schedule(season: Schedule): Node[] {
   const title = h("h2", {}, `${season.team} football, ${String(season.season)}`);
   if (season.games.length === 0) return [title, h("p", { class: "state" }, "No games available.")];
-  const tile = (label: string, value: number) =>
+  const tile = (label: string, value: number | string) =>
     h("div", { class: "tile" }, h("strong", {}, String(value)), h("span", {}, label));
+  const { totals } = season;
+  const margin =
+    totals.games > 0 ? ((totals.pointsFor - totals.pointsAgainst) / totals.games).toFixed(1) : "—";
   return [
     title,
     h(
@@ -32,6 +35,11 @@ export function schedule(season: Schedule): Node[] {
       tile("Wins", season.wins),
       tile("Losses", season.losses),
       ...(season.ties > 0 ? [tile("Ties", season.ties)] : []),
+      tile("Conference", `${String(totals.conferenceWins)}–${String(totals.conferenceLosses)}`),
+      tile("Points for", totals.pointsFor),
+      tile("Points against", totals.pointsAgainst),
+      tile("Average margin", margin),
+      tile("Streak", totals.streak || "—"),
     ),
     h("div", { class: "games" }, ...season.games.map(gameCard)),
   ];

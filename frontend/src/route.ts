@@ -10,13 +10,27 @@ export type Route =
   | { page: "glossary"; term?: string }
   | { page: "game"; id: number; tab: GameTab }
   | { page: "schedule" }
-  | { page: "about" };
+  | { page: "about" }
+  | { page: "highlights" }
+  | { page: "compare" }
+  | { page: "players"; name?: string };
+
+/** Undoes percent-encoding; a malformed address is used as it is. */
+function decode(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
 
 /** Reads the part of the address after "#"; anything unknown goes to the Atlas. */
 export function parseRoute(hash: string): Route {
   const [page, sport, tab] = hash.replace(/^#\/?/, "").split("/");
   if (page === "glossary") return sport ? { page, term: sport } : { page };
   if (page === "schedule" || page === "about") return { page };
+  if (page === "highlights" || page === "compare") return { page };
+  if (page === "players") return sport ? { page, name: decode(sport) } : { page };
   if (page === "game" && /^\d+$/.test(sport ?? "")) {
     return { page, id: Number(sport), tab: gameTabs.find((name) => name === tab) ?? "plays" };
   }

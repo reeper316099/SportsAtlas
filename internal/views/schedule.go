@@ -1,7 +1,10 @@
 // Package views turns the raw season into the small shapes each screen needs.
 package views
 
-import "github.com/reeper316099/SportsAtlas/internal/model"
+import (
+	"github.com/reeper316099/SportsAtlas/internal/model"
+	"github.com/reeper316099/SportsAtlas/internal/stats"
+)
 
 // Schedule is everything the schedule screen draws.
 type Schedule struct {
@@ -13,6 +16,8 @@ type Schedule struct {
 	Losses      int    `json:"losses"`
 	Ties        int    `json:"ties"`
 	Games       []Row  `json:"games"`
+	// Totals covers finished games: conference record, points and streak.
+	Totals stats.Record `json:"totals"`
 }
 
 // Row is one game seen from our team's side. A nil pointer means "not available".
@@ -35,7 +40,7 @@ type Row struct {
 func NewSchedule(season *model.Season) Schedule {
 	out := Schedule{
 		Demo: season.Demo, Team: season.Team, Year: season.Year,
-		RefreshedAt: season.RefreshedAt, Games: []Row{},
+		RefreshedAt: season.RefreshedAt, Games: []Row{}, Totals: stats.SeasonRecord(season),
 	}
 	for i := range season.Games {
 		row := newRow(season.Team, &season.Games[i])
