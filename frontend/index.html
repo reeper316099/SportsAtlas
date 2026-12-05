@@ -4,16 +4,13 @@
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title></title>
   </head>
   <body>
-    <main>
-      <h1 id="app-name"></h1>
-    </main>
-    <footer id="disclaimer"></footer>
+    <div id="app"><p class="state">Loading…</p></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

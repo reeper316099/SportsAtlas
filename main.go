@@ -2,6 +2,7 @@
 package main
 
 import (
+	"context"
 	"embed"
 	"log"
 
@@ -10,6 +11,7 @@ import (
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
 
 	"github.com/reeper316099/SportsAtlas/internal/appinfo"
+	"github.com/reeper316099/SportsAtlas/internal/prefs"
 )
 
 // The go:embed directive below compiles the built frontend into the binary.
@@ -20,14 +22,26 @@ var assets embed.FS
 
 // main starts the window and exposes App to the frontend.
 func main() {
-	err := wails.Run(&options.App{
+	app, err := NewApp()
+	if err != nil {
+		log.Fatal(err)
+	}
+	path, err := prefs.Path(appinfo.AppName)
+	if err != nil {
+		log.Fatal(err)
+	}
+	size := prefs.Load(path)
+	err = wails.Run(&options.App{
 		Title:       appinfo.AppName,
-		Width:       1280,
-		Height:      800,
-		MinWidth:    1100,
-		MinHeight:   720,
+		Width:       size.Width,
+		Height:      size.Height,
+		MinWidth:    prefs.MinWidth,
+		MinHeight:   prefs.MinHeight,
 		AssetServer: &assetserver.Options{Assets: assets},
-		Bind:        []any{&App{}},
+		Bind:        []any{app},
+		OnBeforeClose: func(ctx context.Context) bool {
+			return saveWindow(ctx, path)
+		},
 	})
 	if err != nil {
 		log.Fatalf("run app: %v", err)
