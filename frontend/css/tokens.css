@@ -1,5 +1,8 @@
-/* Design tokens. #BE0000 is Utah Red from brand.utah.edu (colors only, never logos). */
-:root {
+/* Design tokens. #BE0000 is Utah Red from brand.utah.edu (colors only, never logos).
+   Dark is the base; light applies when the OS asks for it, or when the user picks it. */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0e0f12;
   --surface: #17191e;
   --surface-2: #20232a;
@@ -8,25 +11,42 @@
   --text-muted: #a3a9b5;
   --primary: #be0000;
   --primary-text: #ff6b6b;
-  --secondary: #2b2f38;
   --accent: #f5c542;
   --success: #2fbf71;
   --warning: #f5a623;
   --danger: #ff4d4d;
-  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  --radius: 14px;
 }
 
-body {
-  margin: 0;
-  padding: 24px;
-  background: var(--bg);
-  color: var(--text);
-  font:
-    15px/1.5 system-ui,
-    sans-serif;
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #eef0f4;
+    --border: #d9dde5;
+    --text: #14161a;
+    --text-muted: #565d6b;
+    --primary: #b30000;
+    --primary-text: #b30000;
+    --accent: #7a5900;
+    --success: #12683f;
+    --warning: #825400;
+    --danger: #b3261e;
+  }
 }
 
-footer {
-  color: var(--text-muted);
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef0f4;
+  --border: #d9dde5;
+  --text: #14161a;
+  --text-muted: #565d6b;
+  --primary: #b30000;
+  --primary-text: #b30000;
+  --accent: #7a5900;
+  --success: #12683f;
+  --warning: #825400;
+  --danger: #b3261e;
 }

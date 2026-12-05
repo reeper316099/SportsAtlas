@@ -1,30 +1,163 @@
 import "../css/tokens.css";
-import { parseInfo } from "./info";
+import "../css/app.css";
+import { api } from "./bridge";
+import { h, popup } from "./dom";
+import { formatDate } from "./format";
+import { parseRoute, type Route } from "./route";
+import type { Guide, Info, Schedule } from "./schema";
+import { about } from "./views/about";
+import { atlas } from "./views/atlas";
+import { glossary } from "./views/glossary";
+import { guidePage } from "./views/guide";
+import { schedule } from "./views/schedule";
 
-declare global {
-  interface Window {
-    /** Injected by Wails; absent when the page is opened in a plain browser. */
-    go?: { main?: { App?: { Info: () => Promise<unknown> } } };
+interface Data {
+  info: Info;
+  guides: Guide[];
+  season: Schedule;
+}
+
+/** Small settings kept on this computer; storage can be unavailable, which is not fatal. */
+function remember(key: string, value?: string): string | null {
+  try {
+    if (value !== undefined) localStorage.setItem(key, value);
+    return localStorage.getItem(key);
+  } catch {
+    return null;
   }
 }
 
-/** Writes text into an element if it exists. */
-function setText(id: string, text: string): void {
-  const element = document.getElementById(id);
-  if (element) element.textContent = text;
+/** Picks the screen for a route. */
+function screen(route: Route, data: Data): Node[] {
+  switch (route.page) {
+    case "atlas":
+      return atlas(data.guides);
+    case "guide": {
+      const guide = data.guides.find((g) => g.sport.id === route.sport);
+      return guide ? guidePage(guide, route.tab) : atlas(data.guides);
+    }
+    case "glossary":
+      return glossary(data.guides);
+    case "schedule":
+      return schedule(data.season);
+    case "about":
+      return about(data.info);
+  }
 }
 
-/** Asks Go for the app info and draws the shell, showing an error state on failure. */
-async function start(): Promise<void> {
-  const app = window.go?.main?.App;
-  if (!app) throw new Error("not running inside the desktop app");
-  const info = parseInfo(await app.Info());
+/** The footer; Utah screens add where the data came from and how old it is. */
+function footerText(route: Route, data: Data): string {
+  if (route.page !== "schedule") return data.info.disclaimer;
+  const source = data.info.demo
+    ? "Made-up demo data, not from any real source."
+    : "Data provided by CollegeFootballData.com.";
+  return `${data.info.disclaimer} ${source} Data last refreshed ${formatDate(`${data.season.refreshedAt}T12:00:00`)}.`;
+}
+
+/** Switches between dark and light; until the user picks, the operating system decides. */
+function toggleTheme(): void {
+  const root = document.documentElement;
+  const systemLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+  const current = root.dataset["theme"] ?? (systemLight ? "light" : "dark");
+  const next = current === "light" ? "dark" : "light";
+  root.dataset["theme"] = next;
+  remember("theme", next);
+}
+
+/** Lists the keyboard shortcuts. */
+function shortcuts(): void {
+  popup("Keyboard shortcuts", h("p", {}, "/ searches the glossary."), h("p", {}, "? shows this."));
+}
+
+/** Loads everything once, draws the shell, then redraws the middle when the address changes. */
+async function start(root: HTMLElement): Promise<void> {
+  const [info, guides, season] = await Promise.all([api.info(), api.guides(), api.schedule()]);
+  const data: Data = { info, guides, season };
   document.title = info.name;
-  setText("app-name", info.name);
-  setText("disclaimer", info.disclaimer);
+
+  const button = (label: string, action: () => void) => {
+    const element = h("button", { type: "button" }, label);
+    element.addEventListener("click", action);
+    return element;
+  };
+  const header = h(
+    "header",
+    {},
+    button("☰ Menu", () => {
+      remember("collapsed", String(root.classList.toggle("collapsed")));
+    }),
+    h("h1", {}, info.name),
+    button("Theme", toggleTheme),
+    button("Shortcuts (?)", shortcuts),
+  );
+  const links = [
+    { href: "#/atlas", page: "atlas", short: "A", label: "Atlas" },
+    { href: "#/glossary", page: "glossary", short: "G", label: "Glossary" },
+    { href: "#/schedule", page: "schedule", short: "S", label: "Schedule" },
+    { href: "#/about", page: "about", short: "i", label: "About" },
+  ].map(({ href, page, short, label }) => ({
+    page,
+    element: h(
+      "a",
+      { href, title: label, "aria-label": label },
+      h("span", { class: "short" }, short),
+      h("span", { class: "label" }, label),
+    ),
+  }));
+  const main = h("main", { tabindex: "-1" });
+  const footer = h("footer");
+  root.replaceChildren(
+    header,
+    h("nav", { "aria-label": "Sections" }, ...links.map((link) => link.element)),
+    main,
+    footer,
+  );
+  root.classList.toggle("collapsed", remember("collapsed") === "true");
+
+  const draw = () => {
+    const route = parseRoute(location.hash);
+    const section = route.page === "guide" ? "atlas" : route.page;
+    for (const link of links) {
+      if (link.page === section) link.element.setAttribute("aria-current", "page");
+      else link.element.removeAttribute("aria-current");
+    }
+    const banner =
+      route.page === "schedule" && info.demo
+        ? [h("p", { class: "banner" }, "DEMO DATA: these teams and games are made up.")]
+        : [];
+    main.replaceChildren(...banner, ...screen(route, data));
+    main.scrollTop = 0;
+    footer.textContent = footerText(route, data);
+    remember("view", location.hash);
+  };
+
+  window.addEventListener("hashchange", draw);
+  window.addEventListener("keydown", (event) => {
+    const typing = event.target instanceof HTMLInputElement && event.target.type !== "radio";
+    if (typing || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === "/") {
+      event.preventDefault();
+      if (location.hash !== "#/glossary") {
+        location.hash = "#/glossary";
+        window.addEventListener("hashchange", () => document.getElementById("search")?.focus(), {
+          once: true,
+        });
+      } else document.getElementById("search")?.focus();
+    } else if (event.key === "?") shortcuts();
+  });
+
+  const last = remember("view");
+  if (!location.hash && last) history.replaceState(null, "", last);
+  draw();
 }
 
-start().catch((error: unknown) => {
-  setText("app-name", "Could not start");
-  console.error(error);
-});
+const theme = remember("theme");
+if (theme === "dark" || theme === "light") document.documentElement.dataset["theme"] = theme;
+
+const root = document.getElementById("app");
+if (root) {
+  start(root).catch((error: unknown) => {
+    root.replaceChildren(h("p", { class: "state error" }, "Could not start the app."));
+    console.error(error);
+  });
+}

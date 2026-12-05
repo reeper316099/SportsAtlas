@@ -1,17 +1,111 @@
 package main
 
-import "github.com/reeper316099/SportsAtlas/internal/appinfo"
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io/fs"
+	"log"
+	"slices"
+
+	"github.com/wailsapp/wails/v2/pkg/runtime"
+
+	"github.com/reeper316099/SportsAtlas/content"
+	"github.com/reeper316099/SportsAtlas/internal/appinfo"
+	"github.com/reeper316099/SportsAtlas/internal/data"
+	"github.com/reeper316099/SportsAtlas/internal/guide"
+	"github.com/reeper316099/SportsAtlas/internal/prefs"
+	"github.com/reeper316099/SportsAtlas/internal/views"
+)
 
 // App is the object whose exported methods the frontend can call (Wails "binding").
-type App struct{}
+// Everything is loaded once at start; the methods only read, so they are safe to call at once.
+type App struct {
+	guides   []guide.Sport
+	schedule views.Schedule
+}
 
 // Info is what the frontend needs to draw the shell.
 type Info struct {
 	Name       string `json:"name"`
 	Disclaimer string `json:"disclaimer"`
+	Demo       bool   `json:"demo"`
 }
 
-// Info returns the app name and disclaimer so the frontend never hard-codes them.
+// NewApp loads the built-in guides and dataset, failing loudly if either is broken.
+func NewApp() (*App, error) {
+	guides, err := guide.Load(content.Files)
+	if err != nil {
+		return nil, fmt.Errorf("load guides: %w", err)
+	}
+	season, err := data.Embedded()
+	if err != nil {
+		return nil, fmt.Errorf("load season: %w", err)
+	}
+	return &App{guides: guides, schedule: views.NewSchedule(season)}, nil
+}
+
+// Info returns the app name, disclaimer and whether this build holds made-up data.
 func (a *App) Info() Info {
-	return Info{Name: appinfo.AppName, Disclaimer: appinfo.Disclaimer}
+	return Info{Name: appinfo.AppName, Disclaimer: appinfo.Disclaimer, Demo: a.schedule.Demo}
+}
+
+// Guides returns every sport guide with its glossary.
+func (a *App) Guides() []GuidePayload {
+	out := make([]GuidePayload, 0, len(a.guides))
+	for _, sport := range a.guides {
+		// The diagram was checked to exist by the content tests; a missing one shows its text.
+		diagram, err := fs.ReadFile(content.Files, "diagrams/"+sport.Field.DiagramID+".svg")
+		if err != nil {
+			log.Printf("diagram for %s: %v", sport.ID, err)
+		}
+		out = append(out, GuidePayload{Sport: sport, Terms: sport.Glossary, Diagram: string(diagram)})
+	}
+	return out
+}
+
+// GuidePayload is one guide plus the parts stored in other files.
+type GuidePayload struct {
+	Sport   guide.Sport  `json:"sport"`
+	Terms   []guide.Term `json:"terms"`
+	Diagram string       `json:"diagram"`
+}
+
+// Schedule returns the season schedule.
+func (a *App) Schedule() views.Schedule { return a.schedule }
+
+// Search finds glossary terms.
+func (a *App) Search(query string) []guide.Hit {
+	if hits := guide.Search(a.guides, query); hits != nil {
+		return hits
+	}
+	return []guide.Hit{}
+}
+
+// QuizResult is the graded quiz.
+type QuizResult struct {
+	Score   int            `json:"score"`
+	Results []guide.Graded `json:"results"`
+}
+
+// Grade scores a quiz; chosen holds one choice index per question, -1 for skipped.
+func (a *App) Grade(sportID string, chosen []int) (QuizResult, error) {
+	i := slices.IndexFunc(a.guides, func(s guide.Sport) bool { return s.ID == sportID })
+	if i < 0 {
+		return QuizResult{}, errors.New("unknown sport")
+	}
+	results, score, err := guide.Grade(a.guides[i].Quiz, chosen)
+	if err != nil {
+		return QuizResult{}, fmt.Errorf("grade quiz: %w", err)
+	}
+	return QuizResult{Score: score, Results: results}, nil
+}
+
+// saveWindow remembers the window size just before closing; failing must not block quitting.
+func saveWindow(ctx context.Context, path string) bool {
+	width, height := runtime.WindowGetSize(ctx)
+	if err := prefs.Save(path, prefs.Window{Width: width, Height: height}); err != nil {
+		log.Print(err)
+	}
+	return false // false means "do not prevent closing"
 }

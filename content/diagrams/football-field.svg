@@ -245,5 +245,5 @@
 <text x="345" y="80" fill="#fff" font-size="9" text-anchor="middle" font-family="sans-serif" transform="rotate(-90 345 80)">END ZONE</text>
 <line x1="0" y1="70.75" x2="0" y2="89.25" stroke="#f5c542" stroke-width="3"/>
 <line x1="360" y1="70.75" x2="360" y2="89.25" stroke="#f5c542" stroke-width="3"/>
-<text x="180" y="-8" fill="currentColor" font-size="9" text-anchor="middle" font-family="sans-serif">100 yards between the goal lines</text>
+<text x="180" y="-8" fill="#80868f" font-size="9" text-anchor="middle" font-family="sans-serif">100 yards between the goal lines</text>
 </svg>

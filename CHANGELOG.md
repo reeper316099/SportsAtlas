@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New: app screens: Atlas guide pages, glossary search, quiz, season schedule and About, with dark and light themes.
 - New: sports guide engine and the American football guide with glossary, quiz and cheat sheet.
 - New: season loader, statistics and plain-language play explanations (no screens yet).
 - New: made-up "Example State" demo season and the data pipeline that builds it.
