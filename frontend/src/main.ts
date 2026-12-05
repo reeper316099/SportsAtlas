@@ -9,6 +9,9 @@ import type { Guide, Info, Schedule } from "./schema";
 import { about } from "./views/about";
 import { gamePage, stepReplay } from "./views/game";
 import { atlas } from "./views/atlas";
+import { compare } from "./views/compare";
+import { highlights } from "./views/highlights";
+import { players } from "./views/players";
 import { glossary } from "./views/glossary";
 import { guidePage } from "./views/guide";
 import { schedule } from "./views/schedule";
@@ -46,12 +49,21 @@ function screen(route: Route, data: Data): Node[] {
       return schedule(data.season);
     case "about":
       return about(data.info);
+    case "highlights":
+      return highlights();
+    case "players":
+      return players(route.name);
+    case "compare":
+      return compare(data.season);
   }
 }
 
+/** The screens that show the team's data. */
+const teamPages = ["schedule", "game", "highlights", "players", "compare"];
+
 /** The footer; Utah screens add where the data came from and how old it is. */
 function footerText(route: Route, data: Data): string {
-  if (route.page !== "schedule" && route.page !== "game") return data.info.disclaimer;
+  if (!teamPages.includes(route.page)) return data.info.disclaimer;
   const source = data.info.demo
     ? "Made-up demo data, not from any real source."
     : "Data provided by CollegeFootballData.com.";
@@ -103,6 +115,9 @@ async function start(root: HTMLElement): Promise<void> {
     { href: "#/atlas", page: "atlas", label: "Atlas" },
     { href: "#/glossary", page: "glossary", label: "Glossary" },
     { href: "#/schedule", page: "schedule", label: "Schedule" },
+    { href: "#/highlights", page: "highlights", label: "Highlights" },
+    { href: "#/players", page: "players", label: "Players" },
+    { href: "#/compare", page: "compare", label: "Compare" },
     { href: "#/about", page: "about", label: "About" },
   ].map(({ href, page, label }) => ({
     page,
@@ -117,7 +132,18 @@ async function start(root: HTMLElement): Promise<void> {
   const footer = h("footer");
   root.replaceChildren(
     header,
-    h("nav", { "aria-label": "Sections" }, ...links.map((link) => link.element)),
+    h(
+      "nav",
+      { "aria-label": "Sections" },
+      ...links.flatMap((link) =>
+        link.page === "schedule"
+          ? [
+              h("p", { class: "nav-heading" }, info.demo ? "Team (demo)" : "Utah football"),
+              link.element,
+            ]
+          : [link.element],
+      ),
+    ),
     main,
     footer,
   );
@@ -132,7 +158,7 @@ async function start(root: HTMLElement): Promise<void> {
       else link.element.removeAttribute("aria-current");
     }
     const banner =
-      (route.page === "schedule" || route.page === "game") && info.demo
+      teamPages.includes(route.page) && info.demo
         ? [h("p", { class: "banner" }, "DEMO DATA: these teams and games are made up.")]
         : [];
     main.replaceChildren(...banner, ...screen(route, data));

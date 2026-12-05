@@ -21,6 +21,9 @@ func TestBindings(t *testing.T) {
 	if _, err := app.Game(-1); err == nil {
 		t.Fatal("unknown game accepted")
 	}
+	if len(app.Highlights()) == 0 || len(app.Players()) == 0 {
+		t.Fatal("highlights or players are empty")
+	}
 	if len(app.Search("down")) == 0 || app.Search("zzzz") == nil {
 		t.Fatal("search must find terms and never return null")
 	}

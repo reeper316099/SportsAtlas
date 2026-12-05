@@ -81,6 +81,14 @@ export const scheduleSchema = z.object({
   losses: z.number(),
   ties: z.number(),
   games: list(row),
+  totals: z.object({
+    conferenceWins: z.number(),
+    conferenceLosses: z.number(),
+    pointsFor: z.number(),
+    pointsAgainst: z.number(),
+    games: z.number(),
+    streak: z.string(),
+  }),
 });
 const num = z.number().nullable();
 const play = z.object({
@@ -147,6 +155,28 @@ export const gameSchema = z.object({
   orderProblems: z.number(),
 });
 
+export const cardsSchema = list(
+  z.object({
+    id: z.string(),
+    title: z.string(),
+    value: z.string(),
+    sample: z.string(),
+    meaning: z.string(),
+    steps: list(z.string()),
+    plays: list(z.object({ label: z.string(), gameId: z.number(), playId: z.string() })),
+  }),
+);
+const statLine = z.object({ category: z.string(), statType: z.string(), value: z.string() });
+export const playersSchema = list(
+  z.object({
+    name: z.string(),
+    jersey: num,
+    position: z.string().nullable(),
+    season: list(statLine),
+    games: list(z.object({ gameId: z.number(), opponent: z.string(), lines: list(statLine) })),
+  }),
+);
+
 export const hitsSchema = list(z.object({ sport: z.string(), term }));
 export const quizResultSchema = z.object({
   score: z.number(),
@@ -157,6 +187,9 @@ export type Info = z.infer<typeof infoSchema>;
 export type Guide = z.infer<typeof guidesSchema>[number];
 export type Term = z.infer<typeof term>;
 export type Schedule = z.infer<typeof scheduleSchema>;
+export type Card = z.infer<typeof cardsSchema>[number];
+export type Player = z.infer<typeof playersSchema>[number];
+export type StatLine = z.infer<typeof statLine>;
 export type GameData = z.infer<typeof gameSchema>;
 export type Play = GameData["plays"][number];
 export type Game = Schedule["games"][number];

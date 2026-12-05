@@ -2,8 +2,10 @@ package main
 
 import (
 	"bytes"
+	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -72,5 +74,22 @@ func TestSeasonCoversEdgeCases(t *testing.T) {
 	}
 	if overtime != 1 || losses != 1 || unfinished != 2 || neutral != 1 {
 		t.Errorf("overtime=%d losses=%d unfinished=%d neutral=%d, want 1, 1, 2, 1", overtime, losses, unfinished, neutral)
+	}
+}
+
+// TestPlayTextMatchesYards catches descriptions that disagree with the recorded yards.
+func TestPlayTextMatchesYards(t *testing.T) {
+	for name, content := range generate() {
+		plays, ok := content.([]obj)
+		if !ok || !strings.HasPrefix(name, "plays_") {
+			continue
+		}
+		for _, p := range plays {
+			text, _ := p["playText"].(string)
+			if strings.Contains(text, " yds") && !strings.Contains(text, "punt") && !strings.Contains(text, "FG") &&
+				!strings.Contains(text, fmt.Sprintf("for %d yds", p["yardsGained"])) {
+				t.Errorf("%s: %q records %v yards", name, text, p["yardsGained"])
+			}
+		}
 	}
 }

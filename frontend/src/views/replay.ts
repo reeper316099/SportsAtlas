@@ -14,6 +14,9 @@ import { describeSpot, stadium } from "./stadium";
 /** Which play is selected in each game, kept while the app is open. */
 export const selected = new Map<number, number>();
 
+/** A play another screen asked to open, by game id. */
+export const wanted = new Map<number, string>();
+
 export interface Replay {
   nodes: Node[];
   step: (by: number) => void;
@@ -60,7 +63,9 @@ export function replay(game: GameData, terms: Term[]): Replay {
   }
   speed.value = String(speeds.Normal);
   const rows: HTMLButtonElement[] = [];
-  let index = Math.min(selected.get(id) ?? 0, game.plays.length - 1);
+  const asked = game.plays.findIndex((play) => play.id === wanted.get(id));
+  wanted.delete(id);
+  let index = asked >= 0 ? asked : Math.min(selected.get(id) ?? 0, game.plays.length - 1);
   let timer = 0;
   let playing = false;
 
