@@ -87,6 +87,11 @@ func TestDemoSeasonIsConsistent(t *testing.T) {
 			}
 		}
 	}
+	for _, game := range finished(season) {
+		if !DrivePointsReconcile(game) {
+			t.Errorf("game %d: made-up drives should add up to the score", game.ID)
+		}
+	}
 	record := SeasonRecord(season)
 	if record.Games != 10 || record.Wins != 9 || record.Losses != 1 {
 		t.Errorf("demo record %+v, want 9-1", record)

@@ -80,7 +80,8 @@ func TestHandCheckedNumbers(t *testing.T) {
 		{"fourth down", box.FourthDown, Ratio{Made: 1, Attempts: 1, Games: 1}},
 		{"yards per play", box.YardsPerPlay, Ratio{Made: 300, Attempts: 60, Games: 1}},
 		{"explosive", Explosive(s), Ratio{Made: 2, Attempts: 5, Games: 1}},
-		{"points per drive", PointsPerDrive(s), Ratio{Made: 7, Attempts: 2, Games: 1}},
+		// 24 final points over 2 drives on offense; the other final game has no drives listed.
+		{"points per drive", PointsPerDrive(s), Ratio{Made: 24, Attempts: 2, Games: 1}},
 		{"red zone", RedZoneTouchdowns(s), Ratio{Made: 1, Attempts: 1, Games: 1}},
 		{"fourth quarter", FourthQuarter(s), Ratio{Made: 17, Attempts: 0, Games: 2}},
 	}
@@ -141,5 +142,24 @@ func TestOrderProblems(t *testing.T) {
 	}}
 	if got := OrderProblems(game); got != 2 {
 		t.Errorf("OrderProblems = %d, want 2", got)
+	}
+}
+
+// TestDrivePointsReconcile accepts drives that add up to both finals and rejects ones that do not.
+func TestDrivePointsReconcile(t *testing.T) {
+	game := &model.Game{
+		Home: model.Side{Team: "Us", Points: n(7)}, Away: model.Side{Team: "Them", Points: n(2)},
+		Drives: []model.Drive{{Offense: "Us", Defense: "Them", Points: 7, OpponentPoints: 2}},
+	}
+	if !DrivePointsReconcile(game) {
+		t.Error("matching drives rejected")
+	}
+	game.Drives[0].Points = 6
+	if DrivePointsReconcile(game) {
+		t.Error("short total accepted")
+	}
+	game.Drives = nil
+	if DrivePointsReconcile(game) {
+		t.Error("game without drives accepted")
 	}
 }

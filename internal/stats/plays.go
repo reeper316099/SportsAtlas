@@ -50,22 +50,39 @@ func Explosive(season *model.Season) Ratio {
 	return out
 }
 
-// PointsPerDrive averages points over every drive of the team; Made is points, Attempts drives.
+// PointsPerDrive divides the team's final score by its drives on offense; Made is points,
+// Attempts is drives. The score includes defensive and special teams points, and the app must
+// say so. Drive-level points are not used because the real feed's running scores are unreliable.
 func PointsPerDrive(season *model.Season) Ratio {
 	var out Ratio
 	for _, game := range finished(season) {
-		points, drives := 0, 0
+		drives := 0
 		for i := range game.Drives {
 			if game.Drives[i].Offense == season.Team {
-				points += game.Drives[i].Points
 				drives++
 			}
 		}
 		if drives > 0 {
-			out.add(points, drives)
+			us, _ := sides(game, season.Team)
+			out.add(*us.Points, drives)
 		}
 	}
 	return out
+}
+
+// DrivePointsReconcile reports whether the points on every drive add up to both final scores.
+// When they do not, the app shows drive points for that game as "not available".
+func DrivePointsReconcile(game *model.Game) bool {
+	if game.Home.Points == nil || game.Away.Points == nil || len(game.Drives) == 0 {
+		return false
+	}
+	totals := map[string]int{}
+	for i := range game.Drives {
+		drive := &game.Drives[i]
+		totals[drive.Offense] += drive.Points
+		totals[drive.Defense] += drive.OpponentPoints
+	}
+	return totals[game.Home.Team] == *game.Home.Points && totals[game.Away.Team] == *game.Away.Points
 }
 
 // RedZoneTouchdowns counts drives with a down played at the opponent's 20 or closer (Attempts)
