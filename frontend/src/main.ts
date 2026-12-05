@@ -1,11 +1,13 @@
 import "../css/tokens.css";
 import "../css/app.css";
 import { api } from "./bridge";
+import { icon } from "./icons";
 import { h, popup } from "./dom";
 import { formatDate } from "./format";
 import { parseRoute, type Route } from "./route";
 import type { Guide, Info, Schedule } from "./schema";
 import { about } from "./views/about";
+import { gamePage, stepReplay } from "./views/game";
 import { atlas } from "./views/atlas";
 import { glossary } from "./views/glossary";
 import { guidePage } from "./views/guide";
@@ -37,7 +39,9 @@ function screen(route: Route, data: Data): Node[] {
       return guide ? guidePage(guide, route.tab) : atlas(data.guides);
     }
     case "glossary":
-      return glossary(data.guides);
+      return glossary(data.guides, route.term);
+    case "game":
+      return gamePage(route.id, route.tab, data.guides);
     case "schedule":
       return schedule(data.season);
     case "about":
@@ -47,7 +51,7 @@ function screen(route: Route, data: Data): Node[] {
 
 /** The footer; Utah screens add where the data came from and how old it is. */
 function footerText(route: Route, data: Data): string {
-  if (route.page !== "schedule") return data.info.disclaimer;
+  if (route.page !== "schedule" && route.page !== "game") return data.info.disclaimer;
   const source = data.info.demo
     ? "Made-up demo data, not from any real source."
     : "Data provided by CollegeFootballData.com.";
@@ -66,7 +70,12 @@ function toggleTheme(): void {
 
 /** Lists the keyboard shortcuts. */
 function shortcuts(): void {
-  popup("Keyboard shortcuts", h("p", {}, "/ searches the glossary."), h("p", {}, "? shows this."));
+  popup(
+    "Keyboard shortcuts",
+    h("p", {}, "/ searches the glossary."),
+    h("p", {}, "Left and right arrows step through a game."),
+    h("p", {}, "? shows this."),
+  );
 }
 
 /** Loads everything once, draws the shell, then redraws the middle when the address changes. */
@@ -91,16 +100,16 @@ async function start(root: HTMLElement): Promise<void> {
     button("Shortcuts (?)", shortcuts),
   );
   const links = [
-    { href: "#/atlas", page: "atlas", short: "A", label: "Atlas" },
-    { href: "#/glossary", page: "glossary", short: "G", label: "Glossary" },
-    { href: "#/schedule", page: "schedule", short: "S", label: "Schedule" },
-    { href: "#/about", page: "about", short: "i", label: "About" },
-  ].map(({ href, page, short, label }) => ({
+    { href: "#/atlas", page: "atlas", label: "Atlas" },
+    { href: "#/glossary", page: "glossary", label: "Glossary" },
+    { href: "#/schedule", page: "schedule", label: "Schedule" },
+    { href: "#/about", page: "about", label: "About" },
+  ].map(({ href, page, label }) => ({
     page,
     element: h(
       "a",
       { href, title: label, "aria-label": label },
-      h("span", { class: "short" }, short),
+      icon(page),
       h("span", { class: "label" }, label),
     ),
   }));
@@ -116,17 +125,28 @@ async function start(root: HTMLElement): Promise<void> {
 
   const draw = () => {
     const route = parseRoute(location.hash);
-    const section = route.page === "guide" ? "atlas" : route.page;
+    const section =
+      route.page === "guide" ? "atlas" : route.page === "game" ? "schedule" : route.page;
     for (const link of links) {
       if (link.page === section) link.element.setAttribute("aria-current", "page");
       else link.element.removeAttribute("aria-current");
     }
     const banner =
-      route.page === "schedule" && info.demo
+      (route.page === "schedule" || route.page === "game") && info.demo
         ? [h("p", { class: "banner" }, "DEMO DATA: these teams and games are made up.")]
         : [];
     main.replaceChildren(...banner, ...screen(route, data));
     main.scrollTop = 0;
+    // A short fade between screens; it is skipped when the system asks for less motion.
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      main.animate(
+        [
+          { opacity: 0, translate: "0 8px" },
+          { opacity: 1, translate: "0 0" },
+        ],
+        { duration: 220, easing: "ease-out" },
+      );
+    }
     footer.textContent = footerText(route, data);
     remember("view", location.hash);
   };
@@ -135,7 +155,12 @@ async function start(root: HTMLElement): Promise<void> {
   window.addEventListener("keydown", (event) => {
     const typing = event.target instanceof HTMLInputElement && event.target.type !== "radio";
     if (typing || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (event.key === "/") {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      // Arrows keep their normal job inside lists, radio buttons and sliders.
+      const control =
+        event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement;
+      if (!control && stepReplay(event.key === "ArrowLeft" ? -1 : 1)) event.preventDefault();
+    } else if (event.key === "/") {
       event.preventDefault();
       if (location.hash !== "#/glossary") {
         location.hash = "#/glossary";

@@ -15,6 +15,12 @@ func TestBindings(t *testing.T) {
 	if len(app.Schedule().Games) == 0 {
 		t.Fatal("schedule is empty")
 	}
+	if game, err := app.Game(app.Schedule().Games[0].ID); err != nil || len(game.Plays) == 0 {
+		t.Fatalf("game: %v", err)
+	}
+	if _, err := app.Game(-1); err == nil {
+		t.Fatal("unknown game accepted")
+	}
 	if len(app.Search("down")) == 0 || app.Search("zzzz") == nil {
 		t.Fatal("search must find terms and never return null")
 	}

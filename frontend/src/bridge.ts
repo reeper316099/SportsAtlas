@@ -1,10 +1,18 @@
-import { guidesSchema, hitsSchema, infoSchema, quizResultSchema, scheduleSchema } from "./schema";
+import {
+  gameSchema,
+  guidesSchema,
+  hitsSchema,
+  infoSchema,
+  quizResultSchema,
+  scheduleSchema,
+} from "./schema";
 
 /** The Go methods Wails injects into the page. */
 interface GoApp {
   Info: () => Promise<unknown>;
   Guides: () => Promise<unknown>;
   Schedule: () => Promise<unknown>;
+  Game: (id: number) => Promise<unknown>;
   Search: (query: string) => Promise<unknown>;
   Grade: (sport: string, chosen: number[]) => Promise<unknown>;
 }
@@ -27,6 +35,7 @@ export const api = {
   info: async () => infoSchema.parse(await go().Info()),
   guides: async () => guidesSchema.parse(await go().Guides()),
   schedule: async () => scheduleSchema.parse(await go().Schedule()),
+  game: async (id: number) => gameSchema.parse(await go().Game(id)),
   search: async (query: string) => hitsSchema.parse(await go().Search(query)),
   grade: async (sport: string, chosen: number[]) =>
     quizResultSchema.parse(await go().Grade(sport, chosen)),

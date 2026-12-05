@@ -6,13 +6,22 @@ export function atlas(guides: Guide[]): Node[] {
   if (guides.length === 0) return [h("p", { class: "state" }, "No guides are available.")];
   return [
     h("h2", {}, "Atlas"),
-    ...guides.map(({ sport }) =>
-      h(
-        "div",
-        { class: "card" },
-        h("h3", {}, h("a", { href: `#/atlas/${sport.id}`, class: "term" }, sport.name)),
-        h("p", {}, sport.tagline),
-        h("p", { class: "muted" }, sport.levelCovered),
+    h(
+      "div",
+      { class: "guides" },
+      ...guides.map(({ sport, terms }) =>
+        h(
+          "a",
+          { href: `#/atlas/${sport.id}`, class: "guide" },
+          h("h3", {}, sport.name),
+          h("p", {}, sport.tagline),
+          h(
+            "p",
+            { class: "facts" },
+            `${String(terms.length)} terms · ${String(sport.quiz.length)} quiz questions`,
+          ),
+          h("p", { class: "facts" }, sport.levelCovered),
+        ),
       ),
     ),
     h("p", { class: "muted" }, "More sports are planned."),

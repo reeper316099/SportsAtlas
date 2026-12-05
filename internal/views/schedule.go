@@ -37,33 +37,44 @@ func NewSchedule(season *model.Season) Schedule {
 		Demo: season.Demo, Team: season.Team, Year: season.Year,
 		RefreshedAt: season.RefreshedAt, Games: []Row{},
 	}
-	for _, game := range season.Games {
-		us, them, site := game.Home, game.Away, "home"
-		if game.Away.Team == season.Team {
-			us, them, site = game.Away, game.Home, "away"
-		}
-		if game.NeutralSite {
-			site = "neutral"
-		}
-		row := Row{
-			ID: game.ID, Week: game.Week, SeasonType: game.SeasonType, Date: game.Date,
-			Site: site, Opponent: them.Team, Venue: game.Venue, ConferenceGame: game.ConferenceGame,
-			Status: game.Status, TeamPoints: us.Points, OpponentPoints: them.Points,
-		}
-		if game.Status == model.Final && us.Points != nil && them.Points != nil {
-			switch {
-			case *us.Points > *them.Points:
-				row.Result = "W"
-				out.Wins++
-			case *us.Points < *them.Points:
-				row.Result = "L"
-				out.Losses++
-			default:
-				row.Result = "T"
-				out.Ties++
-			}
+	for i := range season.Games {
+		row := newRow(season.Team, &season.Games[i])
+		switch row.Result {
+		case "W":
+			out.Wins++
+		case "L":
+			out.Losses++
+		case "T":
+			out.Ties++
 		}
 		out.Games = append(out.Games, row)
 	}
 	return out
+}
+
+// newRow describes one game from the team's side.
+func newRow(team string, game *model.Game) Row {
+	us, them, site := game.Home, game.Away, "home"
+	if game.Away.Team == team {
+		us, them, site = game.Away, game.Home, "away"
+	}
+	if game.NeutralSite {
+		site = "neutral"
+	}
+	row := Row{
+		ID: game.ID, Week: game.Week, SeasonType: game.SeasonType, Date: game.Date,
+		Site: site, Opponent: them.Team, Venue: game.Venue, ConferenceGame: game.ConferenceGame,
+		Status: game.Status, TeamPoints: us.Points, OpponentPoints: them.Points,
+	}
+	if game.Status == model.Final && us.Points != nil && them.Points != nil {
+		switch {
+		case *us.Points > *them.Points:
+			row.Result = "W"
+		case *us.Points < *them.Points:
+			row.Result = "L"
+		default:
+			row.Result = "T"
+		}
+	}
+	return row
 }
