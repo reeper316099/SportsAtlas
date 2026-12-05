@@ -1,0 +1,10 @@
+title = "SportsAtlas secret scan"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "cfbd-api-key"
+description = "CollegeFootballData API key or bearer token"
+regex = '''(?i)(?:CFBD_API_KEY\s*[=:]\s*|Bearer\s+)["']?([A-Za-z0-9+/=_\-]{32,})'''
+secretGroup = 1

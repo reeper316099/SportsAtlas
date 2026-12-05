@@ -1,0 +1,20 @@
+# Private: API key and real data never get committed.
+.env
+.env.*
+!.env.example
+pipeline/cache/
+internal/data/real/
+scratch/
+
+# Build output and tooling.
+build/
+frontend/dist/
+frontend/node_modules/
+frontend/wailsjs/
+frontend/package.json.md5
+.venv/
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
