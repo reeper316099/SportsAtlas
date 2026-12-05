@@ -1,6 +1,7 @@
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+src = [".", "../scripts"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "S"]
@@ -10,6 +11,10 @@ select = ["E", "F", "I", "B", "UP", "S"]
 "**/guard.py" = ["S603", "S607"]
 "**/third_party.py" = ["S603", "S607"]
 
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
 [tool.mypy]
 strict = true
 python_version = "3.11"
+mypy_path = "pipeline"
