@@ -17,6 +17,7 @@ const game: Game = {
   teamPoints: 0,
   opponentPoints: 7,
   result: "L",
+  poll: null,
 };
 
 describe("format", () => {

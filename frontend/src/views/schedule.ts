@@ -4,8 +4,16 @@ import type { Game, Schedule } from "../schema";
 
 const results = { W: "Win", L: "Loss", T: "Tie", "": "" };
 
+/** "AP Top 25, week 3 poll: Utah #12, opponent unranked" */
+function pollText(game: Game, team: string): string {
+  const { poll } = game;
+  if (!poll) return "Ranking not available";
+  const place = (rank: number | null) => (rank === null ? "unranked" : `#${String(rank)}`);
+  return `${poll.name}, week ${String(poll.week)} poll: ${team} ${place(poll.team)}, ${game.opponent} ${place(poll.opponent)}`;
+}
+
 /** One game as a card that opens the game viewer. */
-function gameCard(game: Game): HTMLElement {
+function gameCard(game: Game, team: string): HTMLElement {
   const week = game.seasonType === "postseason" ? "Postseason" : `Week ${String(game.week)}`;
   return h(
     "a",
@@ -15,6 +23,12 @@ function gameCard(game: Game): HTMLElement {
     h("span", { class: "final" }, formatScore(game)),
     // The word carries the meaning; color only repeats it.
     h("span", { class: "result" }, results[game.result]),
+    h(
+      "span",
+      { class: "muted detail" },
+      `${game.venue ?? "Venue not available"} · ${game.conferenceGame ? "Conference game" : "Non-conference"}`,
+    ),
+    h("span", { class: "muted detail" }, pollText(game, team)),
   );
 }
 
@@ -41,6 +55,6 @@ export function schedule(season: Schedule): Node[] {
       tile("Average margin", margin),
       tile("Streak", totals.streak || "—"),
     ),
-    h("div", { class: "games" }, ...season.games.map(gameCard)),
+    h("div", { class: "games" }, ...season.games.map((game) => gameCard(game, season.team))),
   ];
 }

@@ -3,8 +3,12 @@ import {
   badges,
   clock,
   downAndDistance,
+  drivePath,
+  matches,
+  noCriteria,
   periodName,
-  playFilters,
+  spotLabel,
+  type Criteria,
   type PlayFilter,
 } from "../football";
 import type { GameData, Play, Term } from "../schema";
@@ -28,6 +32,52 @@ const filterLabels: Record<PlayFilter, string> = {
   turnovers: "Turnovers",
   explosive: "Explosive plays (run 10+, pass 20+)",
 };
+
+/** The drop-downs above the play list: which choice each sets, and its options. */
+const choices: [keyof Criteria, string, [string, string][]][] = [
+  ["quick", "Filter plays", Object.entries(filterLabels)],
+  [
+    "quarter",
+    "Quarter",
+    [
+      ["", "Any quarter"],
+      ["1", "Q1"],
+      ["2", "Q2"],
+      ["3", "Q3"],
+      ["4", "Q4"],
+      ["ot", "Overtime"],
+    ],
+  ],
+  [
+    "side",
+    "Offense or defense",
+    [
+      ["", "Both sides"],
+      ["us", "Our offense"],
+      ["them", "Our defense"],
+    ],
+  ],
+  [
+    "type",
+    "Play type",
+    [
+      ["", "Any type"],
+      ["run", "Runs"],
+      ["pass", "Passes"],
+      ["special", "Special teams"],
+      ["penalty", "Penalties"],
+    ],
+  ],
+  [
+    "down",
+    "Down",
+    [
+      ["", "Any down"],
+      ["3", "3rd down"],
+      ["4", "4th down"],
+    ],
+  ],
+];
 
 const speeds = { Slow: 0.65, Normal: 1, Fast: 1.8 }; // animation rate
 
@@ -73,7 +123,12 @@ export function replay(game: GameData, terms: Term[]): Replay {
   newbie.checked = isNewcomer();
 
   const when = (play: Play) =>
-    [periodName(play.period), clock(play.clockSeconds), downAndDistance(play)]
+    [
+      periodName(play.period),
+      clock(play.clockSeconds),
+      downAndDistance(play),
+      spotLabel(play, game.team),
+    ]
       .filter(Boolean)
       .join(" · ");
 
@@ -120,7 +175,13 @@ export function replay(game: GameData, terms: Term[]): Replay {
     counter.textContent = `Play ${String(index + 1)} of ${String(game.plays.length)}`;
     scoreboard.replaceChildren(playBoard(game, play));
     caption.textContent = describeSpot(play, game.team);
-    field.show(play, Number(speed.value), animate, playing ? advance : undefined);
+    field.show(
+      play,
+      drivePath(game.plays, index, game.team),
+      Number(speed.value),
+      animate,
+      playing ? advance : undefined,
+    );
     details.replaceChildren(
       h("p", { class: "badges" }, ...chips(play)),
       h("p", { class: "call" }, play.text ?? "Description not available."),
@@ -186,7 +247,26 @@ export function replay(game: GameData, terms: Term[]): Replay {
   game.plays.forEach((play, i) => {
     if (play.driveId !== drive) {
       drive = play.driveId;
-      const heading = h("h4", {}, `Drive ${String(play.driveNumber)}: ${play.offense}`);
+      const info = game.drives.find((d) => d.id === play.driveId);
+      const summary = info
+        ? [
+            info.result || "result not available",
+            info.plays === null
+              ? ""
+              : `${String(info.plays)} ${Math.abs(info.plays) === 1 ? "play" : "plays"}`,
+            info.yards === null
+              ? ""
+              : `${String(info.yards)} ${Math.abs(info.yards) === 1 ? "yard" : "yards"}`,
+            clock(info.elapsedSeconds),
+            game.drivePointsOk ? `${String(info.points)} points` : "",
+          ]
+        : [];
+      const heading = h(
+        "h4",
+        {},
+        `Drive ${String(play.driveNumber)}: ${play.offense}`,
+        h("span", { class: "muted" }, summary.filter(Boolean).join(" · ")),
+      );
       groups.push({ heading, members: [] });
       list.append(heading);
     }
@@ -206,23 +286,62 @@ export function replay(game: GameData, terms: Term[]): Replay {
     list.append(row);
   });
 
-  const filter = h("select", { "aria-label": "Filter plays" });
-  for (const [value, label] of Object.entries(filterLabels)) {
-    filter.append(h("option", { value }, label));
-  }
   const empty = h("p", { class: "state" }, "No plays match.");
   empty.hidden = true;
-  filter.addEventListener("change", () => {
-    const keep = Object.entries(playFilters).find(([name]) => name === filter.value)?.[1];
+  const found = h("span", { class: "counter", "aria-live": "polite" });
+  const search = h("input", {
+    type: "search",
+    placeholder: "Search this game",
+    "aria-label": "Search this game",
+  });
+  const selects = choices.map(([key, label, options]) => {
+    const select = h("select", { "aria-label": label });
+    for (const [value, text] of options) select.append(h("option", { value }, text));
+    return [key, select] as const;
+  });
+  const apply = () => {
+    // Each select only offers values that Criteria allows, so the fields can be copied across.
+    const want: Criteria = { ...noCriteria, search: search.value };
+    for (const [key, select] of selects) Object.assign(want, { [key]: select.value });
     game.plays.forEach((play, i) => {
       const row = rows[i];
-      if (row && keep) row.hidden = !keep(play);
+      if (row) row.hidden = !matches(play, want, game.team);
     });
     for (const group of groups) {
       group.heading.hidden = group.members.every((i) => rows[i]?.hidden);
     }
-    empty.hidden = rows.some((row) => !row.hidden);
+    const count = rows.filter((row) => !row.hidden).length;
+    found.textContent = `${String(count)} of ${String(rows.length)} plays listed`;
+    empty.hidden = count > 0;
+  };
+  for (const [, select] of selects) select.addEventListener("change", apply);
+  search.addEventListener("input", apply);
+
+  const scores = game.plays.flatMap((play, i) => {
+    if (!play.scoring) return [];
+    const button = h(
+      "button",
+      { type: "button", class: "score-step" },
+      h("span", {}, `${periodName(play.period)} ${clock(play.clockSeconds)}`),
+      h("strong", {}, `${String(play.awayScore)}–${String(play.homeScore)}`),
+      h("span", {}, play.offense),
+    );
+    button.addEventListener("click", () => {
+      stop();
+      show(i);
+    });
+    return [button];
   });
+  const timeline = scores.length
+    ? [
+        h(
+          "div",
+          { class: "timeline", "aria-label": "Scoring plays" },
+          h("p", { class: "muted" }, `Scoring plays (${game.away.team}–${game.home.team})`),
+          ...scores,
+        ),
+      ]
+    : [];
 
   show(index);
   // On first draw the list is not on the page yet, so position it once it is.
@@ -232,7 +351,8 @@ export function replay(game: GameData, terms: Term[]): Replay {
   return {
     step,
     nodes: [
-      h("p", { class: "controls" }, h("label", {}, newbie, " New to football?"), filter),
+      h("p", { class: "controls" }, h("label", {}, newbie, " New to football?")),
+      ...timeline,
       h(
         "div",
         { class: "arena" },
@@ -259,6 +379,7 @@ export function replay(game: GameData, terms: Term[]): Replay {
         caption,
       ),
       h("div", { class: "card" }, details),
+      h("p", { class: "controls" }, ...selects.map(([, select]) => select), search, found),
       empty,
       list,
     ],

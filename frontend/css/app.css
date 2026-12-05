@@ -753,3 +753,65 @@ th[scope="row"] {
 .collapsed .nav-heading {
   display: none;
 }
+
+.game .detail {
+  font-size: 12px;
+}
+
+/* Lets the browser skip drawing rows that are scrolled out of view. */
+.plays .play {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 40px;
+}
+
+.plays h4 span {
+  margin-left: 8px;
+  font-weight: 400;
+}
+
+.badge.note {
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.timeline p {
+  width: 100%;
+  margin: 0;
+}
+
+.score-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-step strong {
+  font-size: 15px;
+}
+
+.chart.clickable {
+  cursor: pointer;
+}
+
+.chart.drives .bar.us {
+  fill: var(--primary-text);
+}
+
+.chart.drives .bar.them {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+}
+
+.chart.drives circle {
+  fill: var(--text);
+}

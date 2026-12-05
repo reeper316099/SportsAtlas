@@ -22,6 +22,7 @@ const noise = (n: number) => Math.abs(Math.sin(n * 91.7) * 4375.85) % 1;
 
 interface Shot {
   play: Play;
+  path: { from: number; to: number }[]; // earlier gains in this drive
   motion: Motion | null;
   fromSpot: number; // where the picture was before this play
   fromCamera: number;
@@ -30,7 +31,13 @@ interface Shot {
 export interface Stadium {
   element: HTMLCanvasElement;
   /** Animates one play; `done` runs when it has finished. */
-  show: (play: Play, rate: number, animate: boolean, done?: () => void) => void;
+  show: (
+    play: Play,
+    path: { from: number; to: number }[],
+    rate: number,
+    animate: boolean,
+    done?: () => void,
+  ) => void;
 }
 
 /** The picture described in words, for screen readers and as the caption. */
@@ -40,7 +47,7 @@ export function describeSpot(play: Play, team: string): string {
   const where = ballSpot(play.yardsToGoal);
   const spot = where === "midfield" ? where : `${where.startsWith("own") ? "its" : "the"} ${where}`;
   const heading = motion.direction === 1 ? "right →" : "← left";
-  return `${play.offense} has the ball at ${spot}, moving ${heading}. Blue line: start. Gold line: line to gain. The ball's flight is an illustration.`;
+  return `${play.offense} has the ball at ${spot}, moving ${heading}. Blue line: start. Gold line: line to gain. White lines: earlier gains in this drive. The ball's flight is an illustration.`;
 }
 
 export function stadium(team: string, opponent: string): Stadium {
@@ -327,6 +334,14 @@ export function stadium(team: string, opponent: string): Stadium {
     turf(context);
     goalposts(context, 0);
     goalposts(context, 120);
+    // Earlier gains of this drive, side by side so they do not hide each other.
+    shot.path.forEach((leg, i) => {
+      const y = 10 + (i % 9) * 1.6;
+      const from = { x: leg.from + 10, y, z: 0 };
+      const to = { x: leg.to + 10, y, z: 0 };
+      stroke(context, from, to, "rgba(255,255,255,0.55)", 3);
+      stroke(context, to, { ...to, y: y + 0.9 }, "#fff", 3);
+    });
     if (!motion) return;
     stroke(context, { x: line, y: 0, z: 0 }, { x: line, y: depth, z: 0 }, "#4da3ff", 4, 12);
     if (motion.toGain !== null) {
@@ -362,11 +377,17 @@ export function stadium(team: string, opponent: string): Stadium {
 
   return {
     element: canvas,
-    show(play, rate, animate, done) {
+    show(play, path, rate, animate, done) {
       window.cancelAnimationFrame(frame);
       window.clearTimeout(timer);
       const motion = motionFor(play, team);
-      shot = { play, motion, fromSpot: motion && !shot ? motion.from : spot, fromCamera: camera };
+      shot = {
+        play,
+        path,
+        motion,
+        fromSpot: motion && !shot ? motion.from : spot,
+        fromCamera: camera,
+      };
       if (motion && !canvas.dataset["started"]) shot.fromCamera = cameraFor(motion.from);
       canvas.dataset["started"] = "true";
       canvas.setAttribute("aria-label", `${describeSpot(play, team)} ${banner(play).text}`);

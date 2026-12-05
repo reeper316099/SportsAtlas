@@ -67,3 +67,18 @@ func TestPlayers(t *testing.T) {
 		t.Fatalf("got %+v", got)
 	}
 }
+
+// TestPollFor checks that a missing poll, an unlisted team and a ranked team stay distinct.
+func TestPollFor(t *testing.T) {
+	rank := 7
+	season := &model.Season{Team: "Us", Rankings: []model.Ranking{
+		{SeasonType: "regular", Week: 2, Poll: rankingPoll, School: "Them", Rank: &rank},
+	}}
+	if pollFor(season, &Row{Week: 1, SeasonType: "regular", Opponent: "Them"}) != nil {
+		t.Fatal("a week without a poll should give nil")
+	}
+	got := pollFor(season, &Row{Week: 2, SeasonType: "regular", Opponent: "Them"})
+	if got == nil || got.Team != nil || got.Opponent == nil || *got.Opponent != 7 {
+		t.Fatalf("unexpected poll: %+v", got)
+	}
+}

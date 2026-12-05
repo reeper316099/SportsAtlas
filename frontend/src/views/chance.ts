@@ -26,7 +26,7 @@ export function chanceView(game: GameData, open: (playId: string) => void): Node
   });
   const picture = s(
     "svg",
-    { viewBox: `0 -8 ${String(width)} 216`, class: "chart", role: "img" },
+    { viewBox: `0 -8 ${String(width)} 216`, class: "chart clickable", role: "img" },
     s("title", {}, `${game.team} win probability by play, model estimate`),
     s("line", { x1: 0, x2: width, y1: 100, y2: 100, class: "half" }),
     s("path", { d: path, class: "series" }),
@@ -34,6 +34,13 @@ export function chanceView(game: GameData, open: (playId: string) => void): Node
     s("text", { x: 4, y: 96 }, "50%"),
     s("text", { x: 4, y: 196 }, "0%"),
   );
+  // Clicking the chart opens the nearest play. The swing buttons below do this by keyboard.
+  picture.addEventListener("click", (event) => {
+    const box = picture.getBoundingClientRect();
+    const index = Math.round(((event.clientX - box.left) / box.width) * (game.plays.length - 1));
+    const play = game.plays[index];
+    if (play && play.winChance !== null) open(play.id);
+  });
   const byId = new Map<string, Play>(game.plays.map((play) => [play.id, play]));
   const swings = game.swings.flatMap((swing) => {
     const play = byId.get(swing.playId);
@@ -63,6 +70,7 @@ export function chanceView(game: GameData, open: (playId: string) => void): Node
       `A model estimate of ${game.team}'s chance to win, made by the data provider. It is not a fact or a prediction by this app.`,
     ),
     picture,
+    h("p", { class: "muted" }, "Click the line to open that play."),
     h("h3", {}, "Largest changes"),
     h(
       "p",
