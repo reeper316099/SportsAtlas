@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New: game viewer with scoreboard, an animated stadium replay with a following camera (scrub bar and speed control), play filters, drives, win probability, box score, key plays and a "New to football?" mode.
 - New: app screens: Atlas guide pages, glossary search, quiz, season schedule and About, with dark and light themes.
 - New: sports guide engine and the American football guide with glossary, quiz and cheat sheet.
 - New: season loader, statistics and plain-language play explanations (no screens yet).

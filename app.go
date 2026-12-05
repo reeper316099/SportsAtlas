@@ -14,6 +14,7 @@ import (
 	"github.com/reeper316099/SportsAtlas/internal/appinfo"
 	"github.com/reeper316099/SportsAtlas/internal/data"
 	"github.com/reeper316099/SportsAtlas/internal/guide"
+	"github.com/reeper316099/SportsAtlas/internal/model"
 	"github.com/reeper316099/SportsAtlas/internal/prefs"
 	"github.com/reeper316099/SportsAtlas/internal/views"
 )
@@ -23,6 +24,7 @@ import (
 type App struct {
 	guides   []guide.Sport
 	schedule views.Schedule
+	season   *model.Season
 }
 
 // Info is what the frontend needs to draw the shell.
@@ -42,7 +44,7 @@ func NewApp() (*App, error) {
 	if err != nil {
 		return nil, fmt.Errorf("load season: %w", err)
 	}
-	return &App{guides: guides, schedule: views.NewSchedule(season)}, nil
+	return &App{guides: guides, schedule: views.NewSchedule(season), season: season}, nil
 }
 
 // Info returns the app name, disclaimer and whether this build holds made-up data.
@@ -73,6 +75,15 @@ type GuidePayload struct {
 
 // Schedule returns the season schedule.
 func (a *App) Schedule() views.Schedule { return a.schedule }
+
+// Game returns everything the game viewer draws for one game.
+func (a *App) Game(id int) (views.Game, error) {
+	game, ok := views.NewGame(a.season, id)
+	if !ok {
+		return views.Game{}, errors.New("unknown game")
+	}
+	return game, nil
+}
 
 // Search finds glossary terms.
 func (a *App) Search(query string) []guide.Hit {

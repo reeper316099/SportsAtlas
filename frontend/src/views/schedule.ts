@@ -1,36 +1,38 @@
 import { formatDate, formatOpponent, formatScore } from "../format";
 import { h } from "../dom";
-import type { Schedule } from "../schema";
+import type { Game, Schedule } from "../schema";
+
+const results = { W: "Win", L: "Loss", T: "Tie", "": "" };
+
+/** One game as a card that opens the game viewer. */
+function gameCard(game: Game): HTMLElement {
+  const week = game.seasonType === "postseason" ? "Postseason" : `Week ${String(game.week)}`;
+  return h(
+    "a",
+    { href: `#/game/${String(game.id)}`, class: `game ${game.result}` },
+    h("span", { class: "muted" }, `${week} · ${formatDate(game.date)}`),
+    h("strong", {}, formatOpponent(game)),
+    h("span", { class: "final" }, formatScore(game)),
+    // The word carries the meaning; color only repeats it.
+    h("span", { class: "result" }, results[game.result]),
+  );
+}
 
 /** The season schedule and results. */
 export function schedule(season: Schedule): Node[] {
   const title = h("h2", {}, `${season.team} football, ${String(season.season)}`);
   if (season.games.length === 0) return [title, h("p", { class: "state" }, "No games available.")];
-  const ties = season.ties > 0 ? `–${String(season.ties)}` : "";
-  const head = ["Week", "Date", "Opponent", "Result", "Score"];
+  const tile = (label: string, value: number) =>
+    h("div", { class: "tile" }, h("strong", {}, String(value)), h("span", {}, label));
   return [
     title,
-    h("p", {}, `Record in finished games: ${String(season.wins)}–${String(season.losses)}${ties}`),
     h(
-      "table",
-      {},
-      h("thead", {}, h("tr", {}, ...head.map((name) => h("th", { scope: "col" }, name)))),
-      h(
-        "tbody",
-        {},
-        ...season.games.map((game) =>
-          h(
-            "tr",
-            {},
-            h("td", {}, game.seasonType === "postseason" ? "Postseason" : String(game.week)),
-            h("td", {}, formatDate(game.date)),
-            h("td", {}, formatOpponent(game)),
-            // The letter carries the meaning; color only repeats it.
-            h("td", { class: game.result }, game.result || "—"),
-            h("td", {}, formatScore(game)),
-          ),
-        ),
-      ),
+      "div",
+      { class: "tiles", "aria-label": "Record in finished games" },
+      tile("Wins", season.wins),
+      tile("Losses", season.losses),
+      ...(season.ties > 0 ? [tile("Ties", season.ties)] : []),
     ),
+    h("div", { class: "games" }, ...season.games.map(gameCard)),
   ];
 }

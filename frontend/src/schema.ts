@@ -58,6 +58,20 @@ export const infoSchema = z.object({
   demo: z.boolean(),
 });
 export const guidesSchema = list(z.object({ sport, terms: list(term), diagram: z.string() }));
+const row = z.object({
+  id: z.number(),
+  week: z.number(),
+  seasonType: z.string(),
+  date: z.string(),
+  site: z.enum(["home", "away", "neutral"]),
+  opponent: z.string(),
+  venue: z.string().nullable(),
+  conferenceGame: z.boolean(),
+  status: z.enum(["final", "scheduled", "in_progress", "cancelled"]),
+  teamPoints: z.number().nullable(),
+  opponentPoints: z.number().nullable(),
+  result: z.enum(["W", "L", "T", ""]),
+});
 export const scheduleSchema = z.object({
   demo: z.boolean(),
   team: z.string(),
@@ -66,23 +80,73 @@ export const scheduleSchema = z.object({
   wins: z.number(),
   losses: z.number(),
   ties: z.number(),
-  games: list(
+  games: list(row),
+});
+const num = z.number().nullable();
+const play = z.object({
+  id: z.string(),
+  driveId: z.string(),
+  driveNumber: z.number(),
+  period: z.number(),
+  clockSeconds: num,
+  offense: z.string(),
+  homeScore: z.number(),
+  awayScore: z.number(),
+  down: num,
+  distance: num,
+  yardsToGoal: num,
+  yardsGained: num,
+  scoring: z.boolean(),
+  type: z.string(),
+  category: z.string(),
+  turnover: z.boolean(),
+  touchdown: z.boolean(),
+  text: z.string().nullable(),
+  explanation: list(z.object({ text: z.string(), terms: list(z.string()) })),
+  explosive: z.boolean(),
+  winChance: num,
+});
+const side = z.object({ team: z.string(), points: num, lineScores: list(z.number()) });
+export const gameSchema = z.object({
+  team: z.string(),
+  summary: row,
+  home: side,
+  away: side,
+  record: z.object({ wins: z.number(), losses: z.number(), ties: z.number() }),
+  plays: list(play),
+  drives: list(
     z.object({
-      id: z.number(),
-      week: z.number(),
-      seasonType: z.string(),
-      date: z.string(),
-      site: z.enum(["home", "away", "neutral"]),
-      opponent: z.string(),
-      venue: z.string().nullable(),
-      conferenceGame: z.boolean(),
-      status: z.enum(["final", "scheduled", "in_progress", "cancelled"]),
-      teamPoints: z.number().nullable(),
-      opponentPoints: z.number().nullable(),
-      result: z.enum(["W", "L", "T", ""]),
+      id: z.string(),
+      number: z.number(),
+      offense: z.string(),
+      startPeriod: z.number(),
+      startClockSeconds: num,
+      startYardsToGoal: num,
+      plays: num,
+      yards: num,
+      elapsedSeconds: num,
+      result: z.string(),
+      points: z.number(),
     }),
   ),
+  drivePointsOk: z.boolean(),
+  teamStats: z.record(z.string(), z.record(z.string(), z.string())).nullable(),
+  playerStats: list(
+    z.object({
+      team: z.string(),
+      name: z.string(),
+      category: z.string(),
+      statType: z.string(),
+      value: z.string(),
+    }),
+  ),
+  swings: list(z.object({ playId: z.string(), before: z.number(), after: z.number() })),
+  mismatches: list(
+    z.object({ team: z.string(), stat: z.string(), box: z.number(), plays: z.number() }),
+  ),
+  orderProblems: z.number(),
 });
+
 export const hitsSchema = list(z.object({ sport: z.string(), term }));
 export const quizResultSchema = z.object({
   score: z.number(),
@@ -93,4 +157,6 @@ export type Info = z.infer<typeof infoSchema>;
 export type Guide = z.infer<typeof guidesSchema>[number];
 export type Term = z.infer<typeof term>;
 export type Schedule = z.infer<typeof scheduleSchema>;
+export type GameData = z.infer<typeof gameSchema>;
+export type Play = GameData["plays"][number];
 export type Game = Schedule["games"][number];

@@ -22,12 +22,27 @@ export function popup(title: string, ...children: Child[]): void {
   close.addEventListener("click", () => {
     dialog.close();
   });
+  const leave = () => {
+    dialog.close(); // a link inside the box moved to another screen
+  };
+  window.addEventListener("hashchange", leave);
   dialog.addEventListener("close", () => {
+    window.removeEventListener("hashchange", leave);
     dialog.remove();
   });
   dialog.append(close);
   document.body.append(dialog);
   dialog.showModal();
+}
+
+/** Shows one glossary entry with a way into the full glossary. */
+export function showTerm(term: Term): void {
+  popup(
+    term.term,
+    h("p", {}, term.definition),
+    h("p", { class: "muted" }, term.example),
+    h("p", {}, h("a", { href: `#/glossary/${term.id}`, class: "term" }, "Open in the glossary")),
+  );
 }
 
 /** Turns guide text into nodes, with each glossary link as a button that shows the meaning. */
@@ -38,7 +53,7 @@ export function rich(source: string, terms: Term[]): Node[] {
     if (!term) return document.createTextNode(part.text);
     const button = h("button", { type: "button", class: "term" }, part.text);
     button.addEventListener("click", () => {
-      popup(term.term, h("p", {}, term.definition), h("p", { class: "muted" }, term.example));
+      showTerm(term);
     });
     return button;
   });

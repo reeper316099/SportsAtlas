@@ -3,7 +3,7 @@ import { h } from "../dom";
 import type { Guide, Term } from "../schema";
 
 /** Searchable glossary across all guides. */
-export function glossary(guides: Guide[]): Node[] {
+export function glossary(guides: Guide[], termId?: string): Node[] {
   const input = h("input", {
     type: "search",
     id: "search",
@@ -31,7 +31,9 @@ export function glossary(guides: Guide[]): Node[] {
   const everything = guides
     .flatMap((g) => g.terms.map((term) => ({ sport: g.sport.id, term })))
     .sort((a, b) => a.term.term.localeCompare(b.term.term));
-  show(everything);
+  const picked = everything.filter((item) => item.term.id === termId);
+  show(picked.length > 0 ? picked : everything);
+  input.value = picked[0]?.term.term ?? "";
 
   let latest = 0;
   input.addEventListener("input", () => {
