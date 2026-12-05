@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 
 PY="${PY:-.venv/bin/python}"
 # Name the Go folders explicitly: "./..." would also compile Go files inside node_modules.
-PACKAGES=(. ./cmd/... ./internal/...)
+PACKAGES=(. ./cmd/... ./content/... ./internal/...)
 TAGS=""
 if [ "$(uname -s)" = "Linux" ]; then TAGS="webkit2_41"; fi
 
@@ -13,7 +13,7 @@ echo "== frontend"
 (cd frontend && npm ci && npm run build && npm run lint && npm test)
 
 echo "== go"
-unformatted="$(gofmt -l ./*.go cmd internal)"
+unformatted="$(gofmt -l ./*.go cmd content internal)"
 if [ -n "$unformatted" ]; then echo "gofmt needed: $unformatted"; exit 1; fi
 go vet -tags "$TAGS" "${PACKAGES[@]}"
 golangci-lint run --build-tags "$TAGS" "${PACKAGES[@]}"
