@@ -68,7 +68,7 @@ Only games with status `final` count. Code: `internal/stats`.
 | Yards per play | total yards / (rushing attempts + pass attempts); sacks are rushing attempts | box score |
 | Turnover margin | opponents' turnovers minus the team's | box score |
 | Explosive play | run of 10+ yards or pass of 20+ yards, not a turnover; share of run and pass plays | plays |
-| Points per drive | drive points / all drives, including ones that end a half | drives |
+| Points per drive | final score / the team's drives on offense (all of them). The score **includes defensive and special teams points**, and the app labels it so | scores, drives |
 | Red zone TD % | of drives with a down played at the opponent's 20 or closer, those ending in a touchdown | plays, drives |
 | Fourth-quarter points | the fourth entry of the quarter scores (overtime excluded) | scores |
 | Longest plays | most yards on a run or pass without a turnover | plays |
@@ -82,6 +82,11 @@ The win probability feed does not say whether each value was measured before or 
 so a swing is described as happening "around" that play.
 
 ## Quirks seen in real data
+
+Points worked out from each drive's before and after scores often do not add up to the final
+(Utah's own total matched in 7 of 13 games in December 2026). Drive points are shown only for
+games where both teams' totals match (`stats.DrivePointsReconcile`); otherwise they are "not
+available".
 
 Plays are ordered by drive number, then play number. In that order the clock or the score
 sometimes moves backwards. The app does not reorder or repair them (`stats.OrderProblems`
