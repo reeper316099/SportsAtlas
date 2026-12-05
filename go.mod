@@ -2,7 +2,10 @@ module github.com/reeper316099/SportsAtlas
 
 go 1.27.4
 
-require github.com/wailsapp/wails/v2 v2.17.1
+require (
+	github.com/wailsapp/wails/v2 v2.17.1
+	pgregory.net/rapid v1.3.0
+)
 
 require (
 	git.sr.ht/~jackmordaunt/go-toast/v2 v2.0.3 // indirect

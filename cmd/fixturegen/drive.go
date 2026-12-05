@@ -57,6 +57,7 @@ func (s *sim) drive(offense string, start int) (next int) {
 				s.addYards(box, kind, gained)
 				box.firstDowns++
 				s.record(offense, touchdown, text+" for a TD (kick good)", down, distance, toGoal, gained, true)
+				toGoal = 0
 				result, next = "TD", 75
 				break
 			}
