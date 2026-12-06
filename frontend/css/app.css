@@ -815,3 +815,10 @@ th[scope="row"] {
 .chart.drives circle {
   fill: var(--text);
 }
+
+/* A whole diagram should fit on screen, however wide the window is. */
+img.diagram {
+  display: block;
+  max-height: 58vh;
+  object-fit: contain;
+}

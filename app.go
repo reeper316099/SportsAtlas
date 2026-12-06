@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io/fs"
 	"log"
+	"os"
 	"slices"
 
 	"github.com/wailsapp/wails/v2/pkg/runtime"
@@ -13,6 +14,7 @@ import (
 	"github.com/reeper316099/SportsAtlas/content"
 	"github.com/reeper316099/SportsAtlas/internal/appinfo"
 	"github.com/reeper316099/SportsAtlas/internal/data"
+	"github.com/reeper316099/SportsAtlas/internal/export"
 	"github.com/reeper316099/SportsAtlas/internal/guide"
 	"github.com/reeper316099/SportsAtlas/internal/model"
 	"github.com/reeper316099/SportsAtlas/internal/prefs"
@@ -25,6 +27,7 @@ type App struct {
 	guides   []guide.Sport
 	schedule views.Schedule
 	season   *model.Season
+	ctx      context.Context // set at startup; Wails dialogs need it
 }
 
 // Info is what the frontend needs to draw the shell.
@@ -40,6 +43,16 @@ func NewApp() (*App, error) {
 	if err != nil {
 		return nil, fmt.Errorf("load guides: %w", err)
 	}
+	// Football is the main guide, so it comes first; the others stay in name order.
+	slices.SortStableFunc(guides, func(x, y guide.Sport) int {
+		switch {
+		case x.ID == "football":
+			return -1
+		case y.ID == "football":
+			return 1
+		}
+		return 0
+	})
 	season, err := data.Embedded()
 	if err != nil {
 		return nil, fmt.Errorf("load season: %w", err)
@@ -118,8 +131,52 @@ func (a *App) Grade(sportID string, chosen []int) (QuizResult, error) {
 	return QuizResult{Score: score, Results: results}, nil
 }
 
+// startup keeps the context Wails hands over.
+func (a *App) startup(ctx context.Context) { a.ctx = ctx }
+
+// cheatSheet renders the page for one sport.
+func (a *App) cheatSheet(sportID string) ([]byte, error) {
+	i := slices.IndexFunc(a.guides, func(s guide.Sport) bool { return s.ID == sportID })
+	if i < 0 {
+		return nil, errors.New("unknown sport")
+	}
+	page, err := export.CheatSheet(&a.guides[i], appinfo.Disclaimer)
+	if err != nil {
+		return nil, fmt.Errorf("export: %w", err)
+	}
+	return page, nil
+}
+
+// ExportCheatSheet asks where to save a sport's cheat sheet and writes it there. It returns
+// the chosen path, or an empty string if the user cancelled.
+func (a *App) ExportCheatSheet(sportID string) (string, error) {
+	page, err := a.cheatSheet(sportID)
+	if err != nil {
+		return "", err
+	}
+	// Only the user chooses the path; sportID is known to be one of ours by now.
+	path, err := runtime.SaveFileDialog(a.ctx, runtime.SaveDialogOptions{
+		DefaultFilename: sportID + "-cheat-sheet.html",
+		Filters:         []runtime.FileFilter{{DisplayName: "Web page (*.html)", Pattern: "*.html"}},
+	})
+	if err != nil {
+		return "", fmt.Errorf("save dialog: %w", err)
+	}
+	if path == "" {
+		return "", nil
+	}
+	if err := os.WriteFile(path, page, 0o600); err != nil {
+		return "", fmt.Errorf("save cheat sheet: %w", err)
+	}
+	return path, nil
+}
+
 // saveWindow remembers the window size just before closing; failing must not block quitting.
 func saveWindow(ctx context.Context, path string) bool {
+	// A full-screen size is the display's, not one to reopen with, so keep the last one.
+	if runtime.WindowIsFullscreen(ctx) {
+		return false
+	}
 	width, height := runtime.WindowGetSize(ctx)
 	if err := prefs.Save(path, prefs.Window{Width: width, Height: height}); err != nil {
 		log.Print(err)

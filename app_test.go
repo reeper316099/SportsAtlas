@@ -24,6 +24,17 @@ func TestBindings(t *testing.T) {
 	if len(app.Highlights()) == 0 || len(app.Players()) == 0 {
 		t.Fatal("highlights or players are empty")
 	}
+	if guides[0].Sport.ID != "football" {
+		t.Fatal("football must come first")
+	}
+	for _, payload := range guides {
+		if page, err := app.cheatSheet(payload.Sport.ID); err != nil || len(page) == 0 {
+			t.Fatalf("cheat sheet for %s: %v", payload.Sport.ID, err)
+		}
+	}
+	if _, err := app.cheatSheet("../x"); err == nil {
+		t.Fatal("unknown sport exported")
+	}
 	if len(app.Search("down")) == 0 || app.Search("zzzz") == nil {
 		t.Fatal("search must find terms and never return null")
 	}

@@ -1,0 +1,149 @@
+[
+  {
+    "id": "jump-ball",
+    "term": "Jump ball",
+    "definition": "The official tosses the ball up between two opponents who try to tip it.",
+    "example": "The game opens with a jump ball.",
+    "aliases": [
+      "tip-off"
+    ]
+  },
+  {
+    "id": "possession-arrow",
+    "term": "Possession arrow",
+    "definition": "A marker showing which team gets the next tied-up ball.",
+    "example": "Two players grab it; the arrow decides.",
+    "aliases": [
+      "alternating possession"
+    ]
+  },
+  {
+    "id": "dribble",
+    "term": "Dribble",
+    "definition": "Bouncing the ball to move with it.",
+    "example": "She dribbles up the floor.",
+    "aliases": []
+  },
+  {
+    "id": "shot-clock",
+    "term": "Shot clock",
+    "definition": "A countdown for each possession.",
+    "example": "The shot clock is at 5.",
+    "aliases": []
+  },
+  {
+    "id": "field-goal",
+    "term": "Field goal",
+    "definition": "Any basket scored during live play, worth two or three.",
+    "example": "Six field goals in a row.",
+    "aliases": []
+  },
+  {
+    "id": "three-point-line",
+    "term": "Three-point line",
+    "definition": "The arc beyond which baskets count three.",
+    "example": "He is spotted up behind the arc.",
+    "aliases": [
+      "arc"
+    ]
+  },
+  {
+    "id": "free-throw",
+    "term": "Free throw",
+    "definition": "An unguarded shot worth one point.",
+    "example": "Two free throws coming.",
+    "aliases": [
+      "foul shot"
+    ]
+  },
+  {
+    "id": "lane",
+    "term": "Lane",
+    "definition": "The painted rectangle under the basket.",
+    "example": "No room in the lane.",
+    "aliases": [
+      "paint",
+      "key"
+    ]
+  },
+  {
+    "id": "pivot-foot",
+    "term": "Pivot foot",
+    "definition": "The foot that must stay planted while the other steps.",
+    "example": "He turned on his pivot foot.",
+    "aliases": []
+  },
+  {
+    "id": "division-line",
+    "term": "Division line",
+    "definition": "The line at half court.",
+    "example": "They barely got it over the line.",
+    "aliases": [
+      "half court"
+    ]
+  },
+  {
+    "id": "backcourt",
+    "term": "Backcourt",
+    "definition": "The half of the court a team is moving away from.",
+    "example": "Trapped in the backcourt.",
+    "aliases": []
+  },
+  {
+    "id": "inbound",
+    "term": "Inbound pass",
+    "definition": "A pass from out of bounds that restarts play.",
+    "example": "The inbound goes to the corner.",
+    "aliases": [
+      "throw-in"
+    ]
+  },
+  {
+    "id": "bonus",
+    "term": "Bonus",
+    "definition": "When enough team fouls earn the other team free throws. A one-and-one gives a second shot only if the first goes in.",
+    "example": "They are in the bonus.",
+    "aliases": [
+      "one-and-one"
+    ]
+  },
+  {
+    "id": "restricted-arc",
+    "term": "Restricted arc",
+    "definition": "The small half circle under the basket that limits charge calls.",
+    "example": "His feet were inside the arc.",
+    "aliases": []
+  },
+  {
+    "id": "screen",
+    "term": "Screen",
+    "definition": "Standing still to block a defender's path so a teammate gets free.",
+    "example": "A screen frees the shooter.",
+    "aliases": [
+      "pick"
+    ]
+  },
+  {
+    "id": "rebound",
+    "term": "Rebound",
+    "definition": "Gaining the ball after a missed shot.",
+    "example": "An offensive rebound keeps the possession alive.",
+    "aliases": [
+      "board"
+    ]
+  },
+  {
+    "id": "zone-defense",
+    "term": "Zone defense",
+    "definition": "Each defender guards an area instead of one player.",
+    "example": "They switched to a zone.",
+    "aliases": []
+  },
+  {
+    "id": "timeout",
+    "term": "Timeout",
+    "definition": "A short stop in play requested by a team or taken for media.",
+    "example": "The coach calls timeout.",
+    "aliases": []
+  }
+]

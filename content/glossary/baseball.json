@@ -1,0 +1,106 @@
+[
+  {
+    "id": "run",
+    "term": "Run",
+    "definition": "A point, scored by getting all the way around to home.",
+    "example": "They scored two runs.",
+    "aliases": []
+  },
+  {
+    "id": "inning",
+    "term": "Inning",
+    "definition": "One turn at bat for each team.",
+    "example": "Top of the third inning.",
+    "aliases": []
+  },
+  {
+    "id": "out",
+    "term": "Out",
+    "definition": "A batter or runner removed from play for that turn.",
+    "example": "Two outs, nobody on.",
+    "aliases": []
+  },
+  {
+    "id": "count",
+    "term": "Count",
+    "definition": "The balls and strikes on the current batter, balls first.",
+    "example": "A 3-2 count is a full count.",
+    "aliases": []
+  },
+  {
+    "id": "strike",
+    "term": "Strike",
+    "definition": "A mark against the batter; three make an out.",
+    "example": "Strike one.",
+    "aliases": []
+  },
+  {
+    "id": "walk",
+    "term": "Walk",
+    "definition": "First base awarded after four balls.",
+    "example": "He drew a walk.",
+    "aliases": [
+      "base on balls"
+    ]
+  },
+  {
+    "id": "home-plate",
+    "term": "Home plate",
+    "definition": "The five-sided base where batting and scoring happen.",
+    "example": "Safe at home plate.",
+    "aliases": []
+  },
+  {
+    "id": "infield",
+    "term": "Infield",
+    "definition": "The square formed by the bases and the area around it.",
+    "example": "A ground ball in the infield.",
+    "aliases": [
+      "diamond"
+    ]
+  },
+  {
+    "id": "strike-zone",
+    "term": "Strike zone",
+    "definition": "The space over the plate, roughly from the knees to the chest, where a pitch counts as a strike.",
+    "example": "Just off the strike zone.",
+    "aliases": []
+  },
+  {
+    "id": "foul-ball",
+    "term": "Foul ball",
+    "definition": "A batted ball that ends up outside the foul lines.",
+    "example": "Fouled it into the seats.",
+    "aliases": [
+      "foul"
+    ]
+  },
+  {
+    "id": "force-play",
+    "term": "Force play",
+    "definition": "An out made by holding the ball at a base a runner is obliged to reach.",
+    "example": "Force at second.",
+    "aliases": []
+  },
+  {
+    "id": "infield-fly",
+    "term": "Infield fly",
+    "definition": "A rule that retires the batter on an easy pop-up so fielders cannot drop it to trap runners.",
+    "example": "Infield fly, batter is out.",
+    "aliases": []
+  },
+  {
+    "id": "double-play",
+    "term": "Double play",
+    "definition": "Two outs on one continuous play.",
+    "example": "Short to second to first.",
+    "aliases": []
+  },
+  {
+    "id": "bullpen",
+    "term": "Bullpen",
+    "definition": "Where relief pitchers warm up, and the relief pitchers themselves.",
+    "example": "The bullpen is busy.",
+    "aliases": []
+  }
+]

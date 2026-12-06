@@ -6,6 +6,7 @@ import {
   hitsSchema,
   infoSchema,
   quizResultSchema,
+  savedPathSchema,
   scheduleSchema,
 } from "./schema";
 
@@ -17,6 +18,7 @@ interface GoApp {
   Game: (id: number) => Promise<unknown>;
   Highlights: () => Promise<unknown>;
   Players: () => Promise<unknown>;
+  ExportCheatSheet: (sport: string) => Promise<unknown>;
   Search: (query: string) => Promise<unknown>;
   Grade: (sport: string, chosen: number[]) => Promise<unknown>;
 }
@@ -42,6 +44,8 @@ export const api = {
   game: async (id: number) => gameSchema.parse(await go().Game(id)),
   highlights: async () => cardsSchema.parse(await go().Highlights()),
   players: async () => playersSchema.parse(await go().Players()),
+  exportCheatSheet: async (sport: string) =>
+    savedPathSchema.parse(await go().ExportCheatSheet(sport)),
   search: async (query: string) => hitsSchema.parse(await go().Search(query)),
   grade: async (sport: string, chosen: number[]) =>
     quizResultSchema.parse(await go().Grade(sport, chosen)),

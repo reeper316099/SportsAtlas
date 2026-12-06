@@ -1,3 +1,4 @@
+import { api } from "../bridge";
 import { h, rich } from "../dom";
 import { guideTabs, type GuideTab } from "../route";
 import type { Guide } from "../schema";
@@ -6,11 +7,30 @@ import { quiz } from "./quiz";
 const labels: Record<GuideTab, string> = {
   learn: "How it works",
   field: "Field and positions",
-  penalties: "Rules and penalties",
+  penalties: "Rules and fouls",
   watch: "How to watch",
   quiz: "Quiz",
   cheat: "Cheat sheet",
 };
+
+/** The button that saves the cheat sheet as a web page, which a browser can print to PDF. */
+function exporter(sportId: string): Node[] {
+  const status = h("span", { class: "muted", "aria-live": "polite" });
+  const button = h("button", { type: "button" }, "Save as a web page");
+  button.addEventListener("click", () => {
+    status.textContent = "";
+    api
+      .exportCheatSheet(sportId)
+      .then((path) => {
+        status.textContent = path ? `Saved to ${path}. Open it and print to make a PDF.` : "";
+      })
+      .catch((error: unknown) => {
+        status.textContent = "Could not save the cheat sheet.";
+        console.error(error);
+      });
+  });
+  return [h("p", { class: "controls" }, button, status)];
+}
 
 /** Draws the body of one tab. */
 function body(guide: Guide, tab: GuideTab): Node[] {
@@ -46,7 +66,7 @@ function body(guide: Guide, tab: GuideTab): Node[] {
     case "penalties":
       return [
         ...sport.keyRules.map((rule) => card(rule.title, para(rule.text))),
-        h("h2", {}, "Common penalties"),
+        h("h2", {}, "Common penalties and violations"),
         ...sport.commonPenaltiesOrViolations.map((p) =>
           card(p.name, para(p.what), para(p.consequence)),
         ),
@@ -60,11 +80,15 @@ function body(guide: Guide, tab: GuideTab): Node[] {
       return quiz(guide);
     case "cheat":
       return [
+        ...exporter(sport.id),
         h(
           "div",
           { class: "cheat" },
           ...sport.cheatSheet.map((block) =>
-            card(block.heading, h("ul", {}, ...block.lines.map((line) => h("li", {}, line)))),
+            card(
+              block.heading,
+              h("ul", {}, ...block.lines.map((line) => h("li", {}, ...text(line)))),
+            ),
           ),
         ),
       ];

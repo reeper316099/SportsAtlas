@@ -187,6 +187,7 @@ export const playersSchema = list(
   }),
 );
 
+export const savedPathSchema = z.string();
 export const hitsSchema = list(z.object({ sport: z.string(), term }));
 export const quizResultSchema = z.object({
   score: z.number(),

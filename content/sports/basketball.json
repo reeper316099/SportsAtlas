@@ -1,0 +1,414 @@
+{
+  "id": "basketball",
+  "name": "Basketball",
+  "tagline": "Put the ball through the other team's hoop more often than they put it through yours.",
+  "levelCovered": "NCAA men's college basketball, 2026-27 rules. Women's college and professional rules differ and are not covered.",
+  "lastVerified": "2026-12-05",
+  "sources": [
+    {
+      "id": "rb",
+      "title": "2026-27 NCAA Men's Basketball Rules",
+      "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "goal": {
+    "title": "The goal",
+    "text": "Two teams of five try to score by getting the ball into their own basket and to stop the other team from doing the same. Most points wins.",
+    "refs": [
+      {
+        "source": "rb",
+        "where": "Rules 1-1 and 5-2"
+      }
+    ]
+  },
+  "howItWorks": [
+    {
+      "title": "Two halves",
+      "text": "A game is two halves of 20 minutes, with a 15-minute halftime. Teams switch baskets at halftime.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 1-1-3 and 5-6-1"
+        }
+      ]
+    },
+    {
+      "title": "Starting play",
+      "text": "The game opens with a [[jump-ball|jump ball]] at center court. Later disputes over the ball are settled by taking turns, tracked by the [[possession-arrow|possession arrow]].",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 6-2 and 6-3"
+        }
+      ]
+    },
+    {
+      "title": "Moving the ball",
+      "text": "Players move the ball by passing it or by [[dribble|dribbling]]. Someone holding the ball may not run with it.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 9-5 and 9-7"
+        }
+      ]
+    },
+    {
+      "title": "The shot clock",
+      "text": "The team with the ball has a limited time, 30 seconds on a fresh possession, to get a shot that goes in or hits the rim. This is the [[shot-clock|shot clock]].",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 2-11 and 9-11"
+        }
+      ]
+    },
+    {
+      "title": "Overtime",
+      "text": "A tie after two halves leads to 5-minute extra periods, as many as it takes.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 5-9"
+        }
+      ]
+    }
+  ],
+  "scoring": [
+    {
+      "name": "Two-point basket",
+      "points": 2,
+      "how": "Any [[field-goal|field goal]] from inside the [[three-point-line|three-point line]].",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 5-1-3"
+        }
+      ]
+    },
+    {
+      "name": "Three-point basket",
+      "points": 3,
+      "how": "A shot released with the shooter's feet behind the three-point line.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 5-1-4 and 5-1-5"
+        }
+      ]
+    },
+    {
+      "name": "Free throw",
+      "points": 1,
+      "how": "An unguarded shot from the [[free-throw|free-throw]] line, awarded after certain fouls.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 5-1-13 and 8-1-1"
+        }
+      ]
+    }
+  ],
+  "fieldOrCourt": {
+    "description": "The court is 94 feet long and 50 feet wide. Each rim is 10 feet above the floor. The three-point line is 22 feet 1¾ inches from the center of the basket, a little closer in the corners.",
+    "diagramId": "basketball-court",
+    "refs": [
+      {
+        "source": "rb",
+        "where": "Rules 1-2-2, 1-7-1 and 1-15-2"
+      }
+    ]
+  },
+  "positions": [
+    {
+      "name": "Point guard",
+      "job": "Usually brings the ball up and organizes the offense.",
+      "where": "Often at the top, far from the basket."
+    },
+    {
+      "name": "Shooting guard",
+      "job": "Often a main outside shooter who also helps handle the ball.",
+      "where": "On the wings and around the three-point line."
+    },
+    {
+      "name": "Small forward",
+      "job": "A do-a-bit-of-everything player who shoots, drives and defends.",
+      "where": "Wings and corners."
+    },
+    {
+      "name": "Power forward",
+      "job": "Rebounds, screens and scores near the basket, sometimes shooting from outside.",
+      "where": "Near the [[lane|lane]]."
+    },
+    {
+      "name": "Center",
+      "job": "Usually the tallest: protects the rim and rebounds.",
+      "where": "Closest to the basket."
+    }
+  ],
+  "keyRules": [
+    {
+      "title": "Traveling",
+      "text": "A player holding the ball keeps one foot planted, the [[pivot-foot|pivot foot]], and may not move their feet beyond what the rule allows.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 9-5"
+        }
+      ]
+    },
+    {
+      "title": "Dribbling once",
+      "text": "After you stop dribbling you may not start again, unless someone else touches the ball or you shoot first.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 9-7"
+        }
+      ]
+    },
+    {
+      "title": "Backcourt rules",
+      "text": "The offense has 10 seconds to get the ball past the [[division-line|division line]], and once there may not be the first to touch it back in the [[backcourt|backcourt]].",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 9-10 and 9-12"
+        }
+      ]
+    },
+    {
+      "title": "Time limits",
+      "text": "An offensive player may not stay in the lane for more than three seconds. An [[inbound|inbound pass]] must be released within five seconds.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 9-4-1 and 9-9"
+        }
+      ]
+    },
+    {
+      "title": "Fouling out",
+      "text": "A player's fifth personal foul ends their game.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 10-1 penalty"
+        }
+      ]
+    },
+    {
+      "title": "The bonus",
+      "text": "Starting with a team's seventh foul in a half, a common foul sends the other team to the line for a [[bonus|one-and-one]]. From the 10th, it is two shots.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 8-2"
+        }
+      ]
+    }
+  ],
+  "commonPenaltiesOrViolations": [
+    {
+      "name": "Traveling",
+      "what": "Moving the feet illegally while holding the ball.",
+      "consequence": "The other team gets the ball out of bounds.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 9-5 and 7-3"
+        }
+      ]
+    },
+    {
+      "name": "Double dribble",
+      "what": "Dribbling again after the first dribble ended.",
+      "consequence": "The other team gets the ball.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 9-7 and 7-3"
+        }
+      ]
+    },
+    {
+      "name": "Shot-clock violation",
+      "what": "No shot leaves the hand in time, or it misses the rim.",
+      "consequence": "The other team gets the ball.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 9-11"
+        }
+      ]
+    },
+    {
+      "name": "Goaltending",
+      "what": "A defender touches a shot on its way down, above rim height, that could still go in.",
+      "consequence": "The basket counts anyway.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 9-15"
+        }
+      ]
+    },
+    {
+      "name": "Blocking",
+      "what": "Illegal defensive contact that gets in a ball handler's way, including most contact by a helping defender inside the [[restricted-arc|restricted arc]].",
+      "consequence": "A personal foul.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 10-1"
+        }
+      ]
+    },
+    {
+      "name": "Charging",
+      "what": "The offensive player pushes or runs into a defender illegally.",
+      "consequence": "A foul on the offense, and the ball goes to the other team.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 4-7 and 10-1"
+        }
+      ]
+    },
+    {
+      "name": "Shooting foul",
+      "what": "Fouling a player in the act of shooting.",
+      "consequence": "Missed shot: two or three free throws to match its value. Made shot: it counts, plus one free throw.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 10-1 penalty"
+        }
+      ]
+    }
+  ],
+  "howToWatch": [
+    "Watch away from the ball: [[screen|screens]] and cuts create most open shots.",
+    "Check the shot clock. Late in it, shots tend to get harder.",
+    "Count team fouls. Once a team is in the [[bonus|bonus]], every foul costs more.",
+    "See who gets the [[rebound|rebound]]; extra chances add up.",
+    "Notice whether the defense guards players one to one or guards areas, called a [[zone-defense|zone]].",
+    "Watch the final two minutes for [[timeout|timeouts]] and deliberate fouls."
+  ],
+  "quiz": [
+    {
+      "prompt": "How long is a college men's game before overtime?",
+      "choices": [
+        "Four 12-minute quarters",
+        "Two 20-minute halves",
+        "Four 10-minute quarters"
+      ],
+      "answer": 1,
+      "explanation": "Men's college basketball plays two 20-minute halves."
+    },
+    {
+      "prompt": "A shot from behind the arc is worth:",
+      "choices": [
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "Beyond the three-point line a basket counts three."
+    },
+    {
+      "prompt": "How long is the shot clock on a fresh possession?",
+      "choices": [
+        "24 seconds",
+        "30 seconds",
+        "35 seconds"
+      ],
+      "answer": 1,
+      "explanation": "College men get 30 seconds."
+    },
+    {
+      "prompt": "Which foul number disqualifies a player?",
+      "choices": [
+        "Fifth",
+        "Sixth",
+        "Seventh"
+      ],
+      "answer": 0,
+      "explanation": "The fifth personal foul ends a player's game."
+    },
+    {
+      "prompt": "A defender swats a shot on its way down above the rim. What happens?",
+      "choices": [
+        "Jump ball",
+        "The basket counts",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explanation": "That is goaltending, and the points are awarded."
+    },
+    {
+      "prompt": "From a team's 10th foul in a half, a common foul gives:",
+      "choices": [
+        "One shot",
+        "One-and-one",
+        "Two shots"
+      ],
+      "answer": 2,
+      "explanation": "Two free throws from the 10th team foul."
+    }
+  ],
+  "cheatSheet": [
+    {
+      "heading": "Basics",
+      "lines": [
+        "5 v 5; most points wins",
+        "2 halves × 20 min; OT 5 min",
+        "Court 94 × 50 ft; rim 10 ft"
+      ]
+    },
+    {
+      "heading": "Points",
+      "lines": [
+        "Inside the arc: 2",
+        "Behind the arc: 3",
+        "Free throw: 1"
+      ]
+    },
+    {
+      "heading": "Clocks",
+      "lines": [
+        "Shot clock 30 s",
+        "10 s to cross half court",
+        "3 s in the lane",
+        "5 s to inbound"
+      ]
+    },
+    {
+      "heading": "Fouls",
+      "lines": [
+        "5 personal = out",
+        "7th team foul in a half: one-and-one",
+        "10th: two shots"
+      ]
+    },
+    {
+      "heading": "Violations",
+      "lines": [
+        "Travel, double dribble, backcourt",
+        "Goaltending: points awarded"
+      ]
+    }
+  ],
+  "funFacts": [
+    {
+      "title": "Points without a made shot",
+      "text": "The only violations that put points on the board are defensive goaltending and basket interference.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 5-1-18"
+        }
+      ]
+    }
+  ]
+}
