@@ -1,11 +1,12 @@
 import { h } from "../dom";
+import { playerLink } from "./mentions";
 import { ballSpot, clock, periodName } from "../football";
 import type { GameData } from "../schema";
 import { s } from "../svg";
 
 const orMissing = (value: number | null) => (value === null ? "not available" : String(value));
 
-function table(head: string[], rows: string[][]): HTMLElement {
+function table(head: string[], rows: (Node | string)[][]): HTMLElement {
   return h(
     "table",
     {},
@@ -134,7 +135,13 @@ export function boxView(game: GameData): Node[] {
         h("h3", {}, "Players"),
         table(
           ["Team", "Player", "Category", "Stat", "Value"],
-          game.playerStats.map((p) => [p.team, p.name, p.category, p.statType, p.value]),
+          game.playerStats.map((p) => [
+            p.team,
+            p.team === game.team ? playerLink(p.name) : p.name,
+            p.category,
+            p.statType,
+            p.value,
+          ]),
         ),
       ]
     : [h("p", { class: "muted" }, "Player statistics are not available.")];

@@ -4,6 +4,7 @@ import { clock, periodName } from "../football";
 import { gameTabs, type GameTab } from "../route";
 import type { GameData, Guide, Term } from "../schema";
 import { chanceView } from "./chance";
+import { playText } from "./mentions";
 import { replay, selected, type Replay } from "./replay";
 import { gameBoard } from "./scoreboard";
 import { boxView, drivesView } from "./tables";
@@ -52,7 +53,7 @@ function keyView(game: GameData): Node[] {
         { class: "card" },
         h("h3", {}, `${periodName(play.period)} ${clock(play.clockSeconds)} · ${play.offense}`),
         h("p", { class: "muted" }, why.join(" · ")),
-        h("p", {}, play.text ?? "Description not available."),
+        h("p", {}, ...playText(play)),
         button,
       ),
     ];

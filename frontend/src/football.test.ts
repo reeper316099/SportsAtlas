@@ -38,6 +38,7 @@ const play: Play = {
   explanation: [],
   explosive: true,
   winChance: null,
+  players: [],
 };
 
 describe("play labels", () => {
@@ -126,6 +127,7 @@ describe("play list choices", () => {
     explanation: [],
     explosive: false,
     winChance: null,
+    players: [],
   };
   it("labels the spot from our point of view", () => {
     expect(spotLabel(base, "Us")).toBe("US 32");

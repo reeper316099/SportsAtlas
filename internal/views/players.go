@@ -14,6 +14,18 @@ type Player struct {
 	Position *string      `json:"position"`
 	Season   []StatLine   `json:"season"`
 	Games    []PlayerGame `json:"games"`
+	// Plays are the plays whose text names this player, in game order.
+	Plays []PlayerPlay `json:"plays"`
+}
+
+// PlayerPlay is one play that names a player.
+type PlayerPlay struct {
+	GameID   int    `json:"gameId"`
+	Opponent string `json:"opponent"`
+	PlayID   string `json:"playId"`
+	Period   int    `json:"period"`
+	Clock    *int   `json:"clockSeconds"`
+	Text     string `json:"text"`
 }
 
 // StatLine is one number exactly as the provider gave it.
@@ -30,13 +42,13 @@ type PlayerGame struct {
 	Lines    []StatLine `json:"lines"`
 }
 
-// NewPlayers lists everyone with at least one number, sorted by name. Season totals carry no
-// player id, so entries are matched by name.
+// NewPlayers lists everyone with a number or a mention in the play text, sorted by name.
+// Season totals carry no player id, so entries are matched by name.
 func NewPlayers(season *model.Season) []Player {
 	byName := map[string]*Player{}
 	get := func(name string) *Player {
 		if byName[name] == nil {
-			byName[name] = &Player{Name: name, Season: []StatLine{}, Games: []PlayerGame{}}
+			byName[name] = &Player{Name: name, Season: []StatLine{}, Games: []PlayerGame{}, Plays: []PlayerPlay{}}
 		}
 		return byName[name]
 	}
@@ -61,8 +73,27 @@ func NewPlayers(season *model.Season) []Player {
 				StatLine{stat.Category, stat.StatType, stat.Value})
 		}
 	}
+	names := newMatcher(season.Roster)
+	for i := range season.Games {
+		game := &season.Games[i]
+		opponent := newRow(season.Team, game).Opponent
+		for _, play := range game.Plays {
+			for _, mention := range names.find(play.Text) {
+				player := get(mention.Name)
+				player.Plays = append(player.Plays, PlayerPlay{
+					GameID: game.ID, Opponent: opponent, PlayID: play.ID,
+					Period: play.Period, Clock: play.ClockSeconds, Text: *play.Text,
+				})
+			}
+		}
+	}
+	// Two roster entries can share a name; then their number and position are not known.
+	entries := map[string]int{}
 	for _, entry := range season.Roster {
-		if player := byName[entry.Name]; player != nil {
+		entries[entry.Name]++
+	}
+	for _, entry := range season.Roster {
+		if player := byName[entry.Name]; player != nil && entries[entry.Name] == 1 {
 			player.Jersey, player.Position = entry.Jersey, entry.Position
 		}
 	}
