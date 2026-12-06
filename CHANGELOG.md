@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New: an original app icon.
 - New: play filters and in-game search, scoring timeline, drive chart and drive path on the field, ball spot and extra badges on plays, clickable win probability chart; venue, conference flag and AP poll on schedule cards.
 - New: season highlights board with "How was this calculated?" drawers, player pages, game comparison and season totals on the schedule.
 - Fixed: demo touchdown descriptions now match the recorded yards; demo player stats cover rushing, receiving and defense.
