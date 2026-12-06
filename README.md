@@ -3,7 +3,8 @@
 A newcomer's guide to sports, plus a play-by-play explorer for one University of Utah football
 season. Desktop app built with Go and Wails.
 
-**Status:** early scaffold. The app opens a window with its name and notice; features are not built yet.
+**Status:** in development. Sports guides and a play-by-play viewer work; no release is published yet.
+See [docs/INSTALL.md](docs/INSTALL.md) for how downloads are installed.
 
 Unofficial fan project. Not affiliated with or endorsed by the University of Utah, the NCAA,
 any conference, or ESPN.

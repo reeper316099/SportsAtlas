@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New: release packaging for macOS, Windows and Linux (demo data only) with checksums and install steps.
 - New: ice hockey and volleyball guides checked against the NCAA rule books.
 - New: Players screens with season leaders, search, unit groups, per-game trend and the plays that name each player; player names in play text and box scores link to those pages.
 
