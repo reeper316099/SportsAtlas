@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -55 900 470" role="img" aria-labelledby="t d">
+<title id="t">Tennis court</title>
+<desc id="d">A court split by a net, with singles and doubles sidelines, a service line on each side, a center service line and a center mark on each baseline.</desc>
+<rect x="-60" y="-50" width="900" height="460" fill="#174f2b"/>
+<rect x="0" y="0" width="780" height="360" fill="#2a6f97"/>
+<rect x="0" y="0" width="780" height="360" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M0 45H780M0 315H780M180 45V315M600 45V315M180 180H600M0 180H10M770 180H780" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M390 -20V380" stroke="#fff" stroke-width="8"/>
+<text x="390" y="-28" font-family="sans-serif" font-size="22" text-anchor="middle" fill="#fff">net</text>
+<text x="40" y="400" font-family="sans-serif" font-size="22" text-anchor="middle" fill="#fff">baseline</text>
+<text x="220" y="400" font-family="sans-serif" font-size="22" text-anchor="middle" fill="#fff">service line</text>
+<text x="285" y="120" font-family="sans-serif" font-size="20" text-anchor="middle" fill="#fff">service court</text>
+<text x="690" y="28" font-family="sans-serif" font-size="18" text-anchor="middle" fill="#fff">doubles alley</text>
+<text x="690" y="205" font-family="sans-serif" font-size="20" text-anchor="middle" fill="#fff">78 ft × 36 ft</text>
+</svg>

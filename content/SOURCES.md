@@ -65,3 +65,14 @@ book was read in part, by rule.
 
 **Not rulebook facts:** position jobs (other than the libero's limits), viewing tips and
 glossary slang. Diagrams are original and simplified.
+
+## Tennis (ITF Rules of Tennis, 2026)
+
+- ITF Rules of Tennis 2026, accessed 2026-12-05:
+  https://www.itftennis.com/media/7221/2026-rules-of-tennis-english.pdf
+
+Checked against it: court sizes, scoring, sets and match, serving, foot faults, lets, losing a
+point, hindrance, time limits, change of ends, alternative scoring and the fun fact.
+
+**Not rulebook facts:** usual positions, viewing tips, "break of serve" and glossary slang.
+The diagram is original and simplified.
