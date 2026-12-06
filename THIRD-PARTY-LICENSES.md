@@ -58,6 +58,9 @@ No fonts are bundled yet.
 | @types/esrecurse (build tool) | 4.3.1 | MIT | Copyright (c) Microsoft Corporation. |
 | @types/estree (build tool) | 1.0.11 | MIT | Copyright (c) Microsoft Corporation. |
 | @types/json-schema (build tool) | 7.0.15 | MIT | Copyright (c) Microsoft Corporation. |
+| @types/node (build tool) | 26.6.11 | MIT | Copyright (c) Microsoft Corporation. |
+| @types/whatwg-mimetype (build tool) | 3.0.2 | MIT | Copyright (c) Microsoft Corporation. |
+| @types/ws (build tool) | 8.18.2 | MIT | Copyright (c) Microsoft Corporation. |
 | @typescript-eslint/eslint-plugin (build tool) | 8.74.0 | MIT | Copyright (c) 2019 typescript-eslint and other contributors |
 | ignore (build tool) | 7.0.17 | MIT | Copyright (c) 2013 Kael Zhang <i@kael.me>, contributors |
 | @typescript-eslint/parser (build tool) | 8.74.0 | MIT | Copyright (c) 2019 typescript-eslint and other contributors |
@@ -77,12 +80,14 @@ No fonts are bundled yet.
 | assertion-error (build tool) | 2.0.1 | MIT | Copyright (c) 2013 Jake Luer jake@qualiancy.com (http://qualiancy.com) |
 | balanced-match (build tool) | 4.0.4 | MIT | see package |
 | brace-expansion (build tool) | 5.1.2 | MIT | Copyright Julian Gruber <julian@juliangruber.com> |
+| buffer-image-size (build tool) | 0.6.4 | MIT | Copyright © 2017 Aditya Yadav, http://netroy.in |
 | cacheable (build tool) | 2.5.0 | MIT | see package |
 | chai (build tool) | 6.3.0 | MIT | Copyright (c) 2017 Chai.js Assertion Library |
 | cross-spawn (build tool) | 7.1.2 | MIT | Copyright (c) 2018 Made With MOXY Lda <hello@moxy.studio> |
 | debug (build tool) | 4.4.3 | MIT | Copyright (c) 2014-2017 TJ Holowaychuk <tj@vision-media.ca> |
 | deep-is (build tool) | 0.1.4 | MIT | Copyright (c) 2012, 2013 Thorsten Lorenz <thlorenz@gmx.de> |
 | detect-libc (build tool) | 2.1.2 | Apache-2.0 | copyright notice that is included in or attached to the work |
+| entities (build tool) | 7.0.1 | BSD-2-Clause | Copyright (c) Felix Böhm |
 | es-module-lexer (build tool) | 2.3.2 | MIT | Copyright (C) 2018-2022 Guy Bedford |
 | escape-string-regexp (build tool) | 4.0.0 | MIT | Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com) |
 | eslint (build tool) | 10.16.0 | MIT | Copyright OpenJS Foundation and other contributors, <www.openjsf.org> |
@@ -105,6 +110,7 @@ No fonts are bundled yet.
 | flatted (build tool) | 3.6.1 | ISC | Copyright (c) 2018-2020, Andrea Giammarchi, @WebReflection |
 | fsevents (build tool) | 2.3.3 | MIT | Copyright (C) 2010-2020 by Philipp Dunkel, Ben Noordhuis, Elan Shankar, Paul Miller |
 | glob-parent (build tool) | 6.0.2 | ISC | Copyright (c) 2015, 2019 Elan Shanker, 2021 Blaine Bublitz <blaine.bublitz@gmail.com>, Eric Schoffstall <yo@contra.io> and other contributors |
+| happy-dom (build tool) | 21.0.4 | MIT | Copyright (c) 2019 David Ortner (capricorn86) |
 | hashery (build tool) | 1.5.1 | MIT | Copyright (c) 2025 Jared Wray |
 | hookified (build tool) | 1.15.1 | MIT | see package |
 | ignore (build tool) | 5.3.2 | MIT | Copyright (c) 2013 Kael Zhang <i@kael.me>, contributors |
@@ -151,12 +157,15 @@ No fonts are bundled yet.
 | type-check (build tool) | 0.4.0 | MIT | Copyright (c) George Zahariev |
 | typescript (build tool) | 6.0.3 | Apache-2.0 | see package |
 | typescript-eslint (build tool) | 8.74.0 | MIT | Copyright (c) 2019 typescript-eslint and other contributors |
+| undici-types (build tool) | 8.9.0 | MIT | Copyright (c) Matteo Collina and Undici contributors |
 | uri-js (build tool) | 4.4.1 | BSD-2-Clause | Copyright 2011 Gary Court. All rights reserved. |
 | vite (build tool) | 8.4.1 | MIT | Copyright (c) 2019-present, VoidZero Inc. and Vite contributors |
 | vitest (build tool) | 5.1.2 | MIT | Copyright (c) 2021-Present VoidZero Inc. and Vitest contributors |
+| whatwg-mimetype (build tool) | 3.0.0 | MIT | Copyright © Domenic Denicola <d@domenic.me> |
 | which (build tool) | 2.0.2 | ISC | Copyright (c) Isaac Z. Schlueter and Contributors |
 | why-is-node-running (build tool) | 3.2.1 | MIT | Copyright (c) 2016 Mathias Buus |
 | word-wrap (build tool) | 1.2.5 | MIT | Copyright (c) 2014-2016, Jon Schlinkert |
+| ws (build tool) | 8.23.1 | MIT | Copyright (c) 2011 Einar Otto Stangvik <einaros@gmail.com> |
 | yocto-queue (build tool) | 0.1.0 | MIT | Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com) |
 | zod (shipped) | 4.6.7 | MIT | Copyright (c) 2025 Colin McDonnell |
 

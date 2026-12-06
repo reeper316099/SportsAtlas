@@ -43,11 +43,11 @@ function leaderCards(all: Player[]): Node[] {
     h("h3", {}, "Season leaders"),
     h(
       "div",
-      { class: "tiles" },
+      { class: "stat-grid" },
       ...found.map((leader) =>
         h(
           "div",
-          { class: "tile" },
+          { class: "stat" },
           h("span", { class: "muted" }, leader.title),
           h("strong", {}, String(leader.value)),
           ...leader.players.map((player) => playerLink(player.name)),
@@ -205,11 +205,11 @@ function detail(player: Player): Node[] {
       h("h3", {}, categoryName(category)),
       h(
         "div",
-        { class: "tiles" },
+        { class: "stat-grid" },
         ...lines.map((line) =>
           h(
             "div",
-            { class: "tile" },
+            { class: "stat" },
             h("span", { class: "muted" }, line.statType),
             h("strong", {}, line.value),
           ),
