@@ -1,6 +1,7 @@
 import { h } from "../dom";
 import { ballSpot, clock, periodName } from "../football";
 import type { GameData } from "../schema";
+import { s } from "../svg";
 
 const orMissing = (value: number | null) => (value === null ? "not available" : String(value));
 
@@ -10,6 +11,42 @@ function table(head: string[], rows: string[][]): HTMLElement {
     {},
     h("thead", {}, h("tr", {}, ...head.map((name) => h("th", { scope: "col" }, name)))),
     h("tbody", {}, ...rows.map((row) => h("tr", {}, ...row.map((cell) => h("td", {}, cell))))),
+  );
+}
+
+/** One bar per drive, from where it started to where it ended. Our team moves right. */
+function driveChart(game: GameData): SVGElement {
+  const gap = 16;
+  const x = (offense: string, toGoal: number) =>
+    60 + (offense === game.team ? 100 - toGoal : toGoal) * 6;
+  const bars = game.drives.flatMap((drive, i) => {
+    const y = i * gap + 4;
+    const label = s("text", { x: 0, y: y + 9 }, String(drive.number));
+    if (drive.startYardsToGoal === null || drive.endYardsToGoal === null) {
+      return [label, s("text", { x: 64, y: y + 9 }, "spot not available")];
+    }
+    const from = x(drive.offense, drive.startYardsToGoal);
+    const to = x(drive.offense, drive.endYardsToGoal);
+    return [
+      label,
+      s("rect", {
+        x: Math.min(from, to),
+        y,
+        width: Math.max(2, Math.abs(to - from)),
+        height: 10,
+        class: drive.offense === game.team ? "bar us" : "bar them",
+      }),
+      s("circle", { cx: to, cy: y + 5, r: 4 }),
+      s("text", { x: 668, y: y + 9 }, drive.result),
+    ];
+  });
+  const height = game.drives.length * gap + 4;
+  return s(
+    "svg",
+    { viewBox: `0 0 800 ${String(height)}`, class: "chart drives", role: "img" },
+    s("title", {}, "Where each drive started and ended; the table below lists the same drives"),
+    s("line", { x1: 360, x2: 360, y1: 0, y2: height, class: "half" }),
+    ...bars,
   );
 }
 
@@ -26,6 +63,12 @@ export function drivesView(game: GameData): Node[] {
       ];
   return [
     ...note,
+    h(
+      "p",
+      { class: "muted" },
+      `Filled bars: ${game.team}, moving right. Outlined bars: ${game.summary.opponent}, moving left. The dot marks the end; the middle line is midfield.`,
+    ),
+    driveChart(game),
     table(
       ["#", "Team", "Started", "From", "Plays", "Yards", "Time", "Result", "Points"],
       game.drives.map((drive) => [

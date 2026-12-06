@@ -8,6 +8,10 @@ import {
   periodName,
   playFilters,
   statusLabel,
+  drivePath,
+  matches,
+  noCriteria,
+  spotLabel,
 } from "./football";
 import { parseRoute } from "./route";
 import type { Play } from "./schema";
@@ -96,5 +100,47 @@ describe("filters and routes", () => {
     expect(parseRoute("#/game/42/box")).toEqual({ page: "game", id: 42, tab: "box" });
     expect(parseRoute("#/game/abc")).toEqual({ page: "atlas" });
     expect(parseRoute("#/glossary/down")).toEqual({ page: "glossary", term: "down" });
+  });
+});
+
+describe("play list choices", () => {
+  const base = {
+    id: "1",
+    driveId: "d",
+    driveNumber: 1,
+    period: 5,
+    clockSeconds: null,
+    offense: "Us",
+    homeScore: 0,
+    awayScore: 0,
+    down: 4,
+    distance: 2,
+    yardsToGoal: 68,
+    yardsGained: 1,
+    scoring: false,
+    type: "Rush",
+    category: "run",
+    turnover: false,
+    touchdown: false,
+    text: "Sample run",
+    explanation: [],
+    explosive: false,
+    winChance: null,
+  };
+  it("labels the spot from our point of view", () => {
+    expect(spotLabel(base, "Us")).toBe("US 32");
+    expect(spotLabel({ ...base, offense: "Them" }, "Us")).toBe("OPP 32");
+    expect(spotLabel({ ...base, yardsToGoal: 41 }, "Us")).toBe("OPP 41");
+    expect(spotLabel({ ...base, yardsToGoal: null }, "Us")).toBe("");
+  });
+  it("combines filters and search", () => {
+    const want = { ...noCriteria, quarter: "ot", side: "us", down: "4", search: "SAMPLE" } as const;
+    expect(matches(base, want, "Us")).toBe(true);
+    expect(matches(base, { ...want, side: "them" }, "Us")).toBe(false);
+    expect(matches(base, { ...noCriteria, quarter: "4" }, "Us")).toBe(false);
+  });
+  it("marks a failed fourth down and traces the drive", () => {
+    expect(badges(base).map((badge) => badge.text)).toContain("4TH DOWN STOPPED");
+    expect(drivePath([base, { ...base, id: "2" }], 1, "Us")).toEqual([{ from: 32, to: 33 }]);
   });
 });

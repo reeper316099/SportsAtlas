@@ -7,7 +7,9 @@ internal/data/real/
 scratch/
 
 # Build output and tooling.
-build/
+build/*
+# The app icon is our own artwork (source: assets/appicon.svg); Wails builds from it.
+!build/appicon.png
 frontend/dist/
 frontend/node_modules/
 frontend/wailsjs/

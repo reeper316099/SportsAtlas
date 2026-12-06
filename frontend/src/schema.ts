@@ -71,6 +71,15 @@ const row = z.object({
   teamPoints: z.number().nullable(),
   opponentPoints: z.number().nullable(),
   result: z.enum(["W", "L", "T", ""]),
+  // Only schedule rows carry a poll.
+  poll: z
+    .object({
+      name: z.string(),
+      week: z.number(),
+      team: z.number().nullable(),
+      opponent: z.number().nullable(),
+    })
+    .nullable(),
 });
 export const scheduleSchema = z.object({
   demo: z.boolean(),
@@ -131,6 +140,7 @@ export const gameSchema = z.object({
       startClockSeconds: num,
       startYardsToGoal: num,
       plays: num,
+      endYardsToGoal: num,
       yards: num,
       elapsedSeconds: num,
       result: z.string(),

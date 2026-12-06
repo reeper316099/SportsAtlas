@@ -34,6 +34,39 @@ type Row struct {
 	TeamPoints     *int         `json:"teamPoints"`
 	OpponentPoints *int         `json:"opponentPoints"`
 	Result         string       `json:"result"` // W, L, T, or empty when unknown
+	// Poll is set on schedule rows when the data has a poll for that week.
+	Poll *PollRank `json:"poll"`
+}
+
+// rankingPoll is the one poll the schedule shows.
+const rankingPoll = "AP Top 25"
+
+// PollRank is both teams' places in a week's poll. A nil rank means the team is not listed.
+type PollRank struct {
+	Name     string `json:"name"`
+	Week     int    `json:"week"`
+	Team     *int   `json:"team"`
+	Opponent *int   `json:"opponent"`
+}
+
+// pollFor looks up the poll filed under the game's week; nil means the data has none.
+func pollFor(season *model.Season, row *Row) *PollRank {
+	var out *PollRank
+	for _, entry := range season.Rankings {
+		if entry.Poll != rankingPoll || entry.Week != row.Week || entry.SeasonType != row.SeasonType {
+			continue
+		}
+		if out == nil {
+			out = &PollRank{Name: rankingPoll, Week: row.Week}
+		}
+		switch entry.School {
+		case season.Team:
+			out.Team = entry.Rank
+		case row.Opponent:
+			out.Opponent = entry.Rank
+		}
+	}
+	return out
 }
 
 // NewSchedule builds the schedule; only final games with both scores count in the record.
@@ -44,6 +77,7 @@ func NewSchedule(season *model.Season) Schedule {
 	}
 	for i := range season.Games {
 		row := newRow(season.Team, &season.Games[i])
+		row.Poll = pollFor(season, &row)
 		switch row.Result {
 		case "W":
 			out.Wins++

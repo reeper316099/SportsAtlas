@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Original artwork for SportsAtlas: a football over an atlas globe. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c8141e"/>
+      <stop offset="0.55" stop-color="#7d0d16"/>
+      <stop offset="1" stop-color="#1d2130"/>
+    </linearGradient>
+    <linearGradient id="leather" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9662f"/>
+      <stop offset="1" stop-color="#5c2a0e"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="16">
+    <circle cx="512" cy="512" r="300"/>
+    <ellipse cx="512" cy="512" rx="140" ry="300"/>
+    <path d="M512 212V812M212 512H812M252 362H772M252 662H772"/>
+  </g>
+  <g transform="rotate(-35 512 512)">
+    <path d="M212 512C300 330 420 292 512 292S724 330 812 512C724 694 604 732 512 732S300 694 212 512Z"
+          fill="url(#leather)" stroke="#ffffff" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M308 405Q348 512 308 619M716 405Q676 512 716 619" fill="none" stroke="#ffffff" stroke-width="22"/>
+    <path d="M402 512H622M432 470V554M479 470V554M545 470V554M592 470V554" fill="none"
+          stroke="#ffffff" stroke-width="24" stroke-linecap="round"/>
+  </g>
+</svg>
