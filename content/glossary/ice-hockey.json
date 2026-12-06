@@ -1,0 +1,109 @@
+[
+  {
+    "id": "puck",
+    "term": "Puck",
+    "definition": "The hard black disc that is played instead of a ball.",
+    "example": "The puck slid wide.",
+    "aliases": []
+  },
+  {
+    "id": "skater",
+    "term": "Skater",
+    "definition": "Any player other than a goalkeeper.",
+    "example": "Five skaters a side.",
+    "aliases": []
+  },
+  {
+    "id": "period",
+    "term": "Period",
+    "definition": "One of the three parts of a game.",
+    "example": "Late in the third period.",
+    "aliases": []
+  },
+  {
+    "id": "face-off",
+    "term": "Face-off",
+    "definition": "A restart where the puck is dropped between two opponents.",
+    "example": "She won the face-off.",
+    "aliases": [
+      "faceoff"
+    ]
+  },
+  {
+    "id": "overtime",
+    "term": "Overtime",
+    "definition": "Extra play to break a tie.",
+    "example": "They won it in overtime.",
+    "aliases": []
+  },
+  {
+    "id": "shootout",
+    "term": "Shootout",
+    "definition": "One-on-one attempts against the goalkeeper used after a scoreless overtime.",
+    "example": "It went to a shootout.",
+    "aliases": []
+  },
+  {
+    "id": "rink",
+    "term": "Rink",
+    "definition": "The ice surface and the boards around it.",
+    "example": "The rink was loud.",
+    "aliases": []
+  },
+  {
+    "id": "blue-line",
+    "term": "Blue line",
+    "definition": "A line marking the edge of an attacking zone.",
+    "example": "He held the puck at the blue line.",
+    "aliases": []
+  },
+  {
+    "id": "crease",
+    "term": "Crease",
+    "definition": "The marked area in front of each goal for the goalkeeper.",
+    "example": "Traffic in the crease.",
+    "aliases": [
+      "goal crease"
+    ]
+  },
+  {
+    "id": "offside",
+    "term": "Offside",
+    "definition": "Entering the attacking zone before the puck.",
+    "example": "The goal drive ended offside.",
+    "aliases": [
+      "off-side"
+    ]
+  },
+  {
+    "id": "icing",
+    "term": "Icing",
+    "definition": "Shooting the puck from your own half past the far goal line.",
+    "example": "Icing brings the face-off back.",
+    "aliases": []
+  },
+  {
+    "id": "short-handed",
+    "term": "Short-handed",
+    "definition": "Playing with fewer players than the opponent because of penalties.",
+    "example": "A short-handed goal.",
+    "aliases": []
+  },
+  {
+    "id": "power-play",
+    "term": "Power play",
+    "definition": "Time when your team has more players because the opponent is penalized.",
+    "example": "They scored on the power play.",
+    "aliases": []
+  },
+  {
+    "id": "checking",
+    "term": "Checking",
+    "definition": "Using the body or stick to take the puck or space from an opponent.",
+    "example": "A clean check along the boards.",
+    "aliases": [
+      "check",
+      "body check"
+    ]
+  }
+]

@@ -12,6 +12,7 @@ import {
   type PlayFilter,
 } from "../football";
 import type { GameData, Play, Term } from "../schema";
+import { playText } from "./mentions";
 import { playBoard } from "./scoreboard";
 import { describeSpot, stadium } from "./stadium";
 
@@ -184,7 +185,7 @@ export function replay(game: GameData, terms: Term[]): Replay {
     );
     details.replaceChildren(
       h("p", { class: "badges" }, ...chips(play)),
-      h("p", { class: "call" }, play.text ?? "Description not available."),
+      h("p", { class: "call" }, ...playText(play)),
       ...explain(play),
     );
   };

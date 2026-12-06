@@ -1,0 +1,384 @@
+{
+  "id": "ice-hockey",
+  "name": "Ice Hockey",
+  "tagline": "Skate, pass and shoot a rubber puck into the other team's net.",
+  "levelCovered": "NCAA college ice hockey, men's and women's, 2026-27 and 2027-28 rules. Professional rules differ.",
+  "lastVerified": "2026-12-05",
+  "sources": [
+    {
+      "id": "rb",
+      "title": "2026-27 and 2027-28 NCAA Men's and Women's Ice Hockey Rules and Interpretations (updated Oct. 16, 2026)",
+      "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/icehockey/rules/PRXIH_RulesBook.pdf",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "goal": {
+    "title": "The goal",
+    "text": "Put the [[puck|puck]] in the other team's net. The team with more goals wins.",
+    "refs": [
+      {
+        "source": "rb",
+        "where": "Rules 83.1 and 83.3"
+      }
+    ]
+  },
+  "howItWorks": [
+    {
+      "title": "Six a side",
+      "text": "Each team has at most six players on the ice: normally five [[skater|skaters]] and a goalkeeper.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 5.1"
+        }
+      ]
+    },
+    {
+      "title": "Three periods",
+      "text": "A game is three 20-minute [[period|periods]] of playing time.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 82.1"
+        }
+      ]
+    },
+    {
+      "title": "Changing on the fly",
+      "text": "Players can be swapped while play continues, if the player leaving is within five feet of the bench and out of the play.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 78.1"
+        }
+      ]
+    },
+    {
+      "title": "Face-offs",
+      "text": "Play starts and restarts with a [[face-off|face-off]]: an official drops the puck between two opposing players.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 81.1"
+        }
+      ]
+    },
+    {
+      "title": "Ties",
+      "text": "A tied regular-season game gets five minutes of sudden-victory [[overtime|overtime]], three against three. With no goal it is a tie; a [[shootout|shootout]] follows in the men's game, and in the women's game only by conference policy. Games that must produce a winner in the postseason use 20-minute sudden-victory periods.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 91.1, 91.2 and 91.4"
+        }
+      ]
+    }
+  ],
+  "scoring": [
+    {
+      "name": "Goal",
+      "points": 1,
+      "how": "A legally played puck completely crosses the goal line between the posts and under the crossbar.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 83.3"
+        }
+      ]
+    }
+  ],
+  "fieldOrCourt": {
+    "description": "The [[rink|rink]] is about 200 feet by 85 feet with rounded corners. Two [[blue-line|blue lines]] split it into a defending, neutral and attacking zone, with a red center line. Goals are 6 feet wide and 4 feet high, with a [[crease|crease]] in front.",
+    "diagramId": "ice-hockey-rink",
+    "refs": [
+      {
+        "source": "rb",
+        "where": "Rules 1.2, 1.4, 1.5 and 2.1"
+      }
+    ]
+  },
+  "positions": [
+    {
+      "name": "Goalkeeper",
+      "job": "Stops shots.",
+      "where": "In and around the crease."
+    },
+    {
+      "name": "Left and right defense",
+      "job": "Break up attacks and start the puck forward.",
+      "where": "Usually behind the forwards."
+    },
+    {
+      "name": "Center",
+      "job": "Takes most face-offs and helps at both ends.",
+      "where": "The middle of the ice."
+    },
+    {
+      "name": "Left and right wing",
+      "job": "Attack along the sides and check opposing defense.",
+      "where": "Along the boards."
+    }
+  ],
+  "keyRules": [
+    {
+      "title": "Offside",
+      "text": "Attacking players may not enter the attacking zone ahead of the puck. Position is judged by the skates: this is [[offside|offside]].",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 86.1"
+        }
+      ]
+    },
+    {
+      "title": "Icing",
+      "text": "Sending the puck from your own half past the far goal line can be [[icing|icing]]. The face-off comes back to your end. It is not called against a team playing short-handed, among other exceptions.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 85.1, 85.2, 85.5 and 85.6"
+        }
+      ]
+    },
+    {
+      "title": "Penalties and power plays",
+      "text": "A penalized player sits out and the team plays [[short-handed|short-handed]]; the other team has a [[power-play|power play]]. A goal against a team short-handed by a minor ends that penalty. A major lasts its full time.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 16.1, 16.2 and 20.2"
+        }
+      ]
+    },
+    {
+      "title": "Delayed penalty",
+      "text": "If the team that did not foul has the puck, play continues until the offending team gains control of it.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 15.1"
+        }
+      ]
+    },
+    {
+      "title": "Hand passes",
+      "text": "A player may knock the puck down with an open hand. Passing it to a teammate by hand stops play, except in your own defending zone.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 84.1 and 84.2"
+        }
+      ]
+    },
+    {
+      "title": "Body checking",
+      "text": "Body [[checking|checking]] is legal in the men's game within limits. In the women's game it is not allowed, though some body contact from playing the puck is.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 42.1 and 94.1"
+        }
+      ]
+    }
+  ],
+  "commonPenaltiesOrViolations": [
+    {
+      "name": "Tripping",
+      "what": "Making an opponent fall with the stick, a leg, an arm and so on.",
+      "consequence": "Usually a two-minute minor.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 16.1 and 61.1"
+        }
+      ]
+    },
+    {
+      "name": "Hooking",
+      "what": "Using the stick to restrain an opponent.",
+      "consequence": "Two-minute minor.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 58.1"
+        }
+      ]
+    },
+    {
+      "name": "Holding",
+      "what": "Restraining an opponent with hands, arms or legs.",
+      "consequence": "Two-minute minor.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 56.1"
+        }
+      ]
+    },
+    {
+      "name": "High-sticking",
+      "what": "Contacting an opponent above the shoulders with the stick.",
+      "consequence": "Minor; violent contact to the head or neck draws a major or more.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 64.1"
+        }
+      ]
+    },
+    {
+      "name": "Cross-checking",
+      "what": "Driving the stick shaft, held between both hands, into an opponent.",
+      "consequence": "From a minor up to disqualification, depending on severity.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 63.1"
+        }
+      ]
+    },
+    {
+      "name": "Too many players",
+      "what": "Changing too early, putting an extra player into play.",
+      "consequence": "Two-minute bench minor.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 17.1 and 78.1"
+        }
+      ]
+    },
+    {
+      "name": "Fighting",
+      "what": "Repeated punches, or wrestling that officials cannot easily break up.",
+      "consequence": "Five-minute major plus a game disqualification.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 48.1"
+        }
+      ]
+    }
+  ],
+  "howToWatch": [
+    "Follow the puck, then look away to see where players are skating to.",
+    "At the blue line, watch skates to judge offside.",
+    "Watch for line changes: fresh players come on while play continues.",
+    "On a power play, count how the extra skater opens a passing lane.",
+    "Late in a close game, look for the trailing goalkeeper leaving for an extra skater.",
+    "A raised official's arm with play continuing means a penalty is coming."
+  ],
+  "quiz": [
+    {
+      "prompt": "How long is each of the three periods?",
+      "choices": [
+        "15 minutes",
+        "20 minutes",
+        "30 minutes"
+      ],
+      "answer": 1,
+      "explanation": "Three 20-minute periods."
+    },
+    {
+      "prompt": "A minor penalty lasts:",
+      "choices": [
+        "Two minutes",
+        "Five minutes",
+        "Ten minutes"
+      ],
+      "answer": 0,
+      "explanation": "Minors are two minutes."
+    },
+    {
+      "prompt": "A team short-handed because of a minor concedes a goal. What happens?",
+      "choices": [
+        "Nothing changes",
+        "The minor ends",
+        "The penalty doubles"
+      ],
+      "answer": 1,
+      "explanation": "The goal ends the minor."
+    },
+    {
+      "prompt": "What decides offside?",
+      "choices": [
+        "Where the stick is",
+        "Where the skates are",
+        "Where the helmet is"
+      ],
+      "answer": 1,
+      "explanation": "The skates decide it."
+    },
+    {
+      "prompt": "Where may a team hand-pass without a stoppage?",
+      "choices": [
+        "Its defending zone",
+        "The neutral zone",
+        "The attacking zone"
+      ],
+      "answer": 0,
+      "explanation": "Only in its own defending zone."
+    },
+    {
+      "prompt": "Is body checking allowed in NCAA women's hockey?",
+      "choices": [
+        "Yes",
+        "No",
+        "Only in overtime"
+      ],
+      "answer": 1,
+      "explanation": "It is a penalty anywhere on the ice."
+    }
+  ],
+  "cheatSheet": [
+    {
+      "heading": "Basics",
+      "lines": [
+        "6 a side with the goalie",
+        "3 x 20 minutes",
+        "Goal = 1"
+      ]
+    },
+    {
+      "heading": "Lines",
+      "lines": [
+        "Offside: skates before puck at blue line",
+        "Icing: own half to past far goal line"
+      ]
+    },
+    {
+      "heading": "Penalty times",
+      "lines": [
+        "Minor 2, double minor 4",
+        "Major 5",
+        "Misconduct 10 (team stays full)"
+      ]
+    },
+    {
+      "heading": "Overtime",
+      "lines": [
+        "5 min, 3 on 3, regular season",
+        "Postseason: 20-min periods"
+      ]
+    },
+    {
+      "heading": "Rink",
+      "lines": [
+        "200 x 85 ft",
+        "Goal 6 x 4 ft"
+      ]
+    }
+  ],
+  "funFacts": [
+    {
+      "title": "Off the defender",
+      "text": "If a defending player puts the puck into their own net, the goal goes to the last attacker who touched it.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 83.3"
+        }
+      ]
+    }
+  ]
+}

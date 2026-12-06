@@ -729,15 +729,6 @@ main h2 {
   font-size: 12px;
 }
 
-.guide-lite {
-  padding: 10px 14px;
-  color: var(--text);
-  text-decoration: none;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
 th[scope="row"] {
   font-weight: 400;
   color: var(--text-muted);
@@ -821,4 +812,107 @@ img.diagram {
   display: block;
   max-height: 58vh;
   object-fit: contain;
+}
+
+.roster,
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tiles {
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border-radius: 10px;
+}
+
+.tile strong {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.player {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.player:hover {
+  border-color: var(--primary);
+}
+
+.player strong,
+.player strong + span {
+  display: block;
+}
+
+.player strong + span {
+  font-size: 12px;
+}
+
+.jersey {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--primary);
+  border-radius: 10px;
+}
+
+.player-head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--primary);
+  border-radius: 14px;
+}
+
+.player-head .jersey {
+  width: 72px;
+  height: 72px;
+  font-size: 32px;
+}
+
+.player-head h2,
+.player-head p {
+  margin: 0;
+}
+
+.trend-row {
+  display: grid;
+  grid-template-columns: 160px 1fr 50px;
+  gap: 8px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.trend-row svg {
+  width: 100%;
+  height: 10px;
+}
+
+.trend-bar {
+  fill: var(--primary);
 }

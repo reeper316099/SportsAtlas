@@ -24,3 +24,38 @@ export function splitLinks(source: string, nameOf: (id: string) => string): Part
   if (end < source.length) parts.push({ text: source.slice(end) });
   return parts;
 }
+
+export interface MentionPart {
+  text: string;
+  name?: string;
+}
+
+/** Cuts play text into plain pieces and the pieces that name a player. */
+export function splitMentions(
+  source: string,
+  mentions: { name: string; match: string }[],
+): MentionPart[] {
+  const found = mentions
+    .flatMap(({ name, match }) => {
+      // Skips a hit that is only the start or end of a longer name.
+      const joins = /[\p{L}'-]/u;
+      for (let at = source.indexOf(match); at >= 0; at = source.indexOf(match, at + 1)) {
+        const end = at + match.length;
+        if (!joins.test(source.charAt(at - 1)) && !joins.test(source.charAt(end))) {
+          return [{ name, at, end }];
+        }
+      }
+      return [];
+    })
+    .sort((a, b) => a.at - b.at);
+  const parts: MentionPart[] = [];
+  let done = 0;
+  for (const { name, at, end } of found) {
+    if (at < done) continue;
+    if (at > done) parts.push({ text: source.slice(done, at) });
+    parts.push({ text: source.slice(at, end), name });
+    done = end;
+  }
+  if (done < source.length) parts.push({ text: source.slice(done) });
+  return parts;
+}

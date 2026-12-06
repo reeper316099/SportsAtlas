@@ -24,6 +24,7 @@ const play: Play = {
   explanation: [],
   explosive: false,
   winChance: null,
+  players: [],
 };
 
 describe("motionFor", () => {

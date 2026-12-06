@@ -122,6 +122,7 @@ const play = z.object({
   explanation: list(z.object({ text: z.string(), terms: list(z.string()) })),
   explosive: z.boolean(),
   winChance: num,
+  players: list(z.object({ name: z.string(), match: z.string() })),
 });
 const side = z.object({ team: z.string(), points: num, lineScores: list(z.number()) });
 export const gameSchema = z.object({
@@ -184,6 +185,16 @@ export const playersSchema = list(
     position: z.string().nullable(),
     season: list(statLine),
     games: list(z.object({ gameId: z.number(), opponent: z.string(), lines: list(statLine) })),
+    plays: list(
+      z.object({
+        gameId: z.number(),
+        opponent: z.string(),
+        playId: z.string(),
+        period: z.number(),
+        clockSeconds: num,
+        text: z.string(),
+      }),
+    ),
   }),
 );
 

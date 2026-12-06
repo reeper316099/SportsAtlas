@@ -58,6 +58,8 @@ type PlayView struct {
 	Explosive   bool               `json:"explosive"`
 	// WinChance is the provider's model estimate for our team, from 0 to 1.
 	WinChance *float64 `json:"winChance"`
+	// Players are our players named in the play text.
+	Players []Mention `json:"players"`
 }
 
 // NewGame builds the viewer data for one game; false means there is no such game.
@@ -90,9 +92,13 @@ func NewGame(season *model.Season, id int) (Game, bool) {
 		}
 		chances[point.PlayID] = chance
 	}
+	names := newMatcher(season.Roster)
 	for i := range game.Plays {
 		play := &game.Plays[i]
-		view := PlayView{Play: *play, Explanation: explain.Play(play), Explosive: stats.IsExplosive(play)}
+		view := PlayView{
+			Play: *play, Explanation: explain.Play(play), Explosive: stats.IsExplosive(play),
+			Players: names.find(play.Text),
+		}
 		if chance, ok := chances[play.ID]; ok {
 			view.WinChance = &chance
 		}
