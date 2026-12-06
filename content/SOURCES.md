@@ -41,3 +41,27 @@ fun fact.
 **Not rulebook facts** for these three sports (general knowledge, no official citation):
 position jobs and locations, viewing tips, and glossary slang. Diagrams are original and
 simplified.
+
+## Ice hockey (NCAA men's and women's, 2026-27 and 2027-28)
+
+- 2026-27 and 2027-28 NCAA Men's and Women's Ice Hockey Rules and Interpretations
+  (updated Oct. 16, 2026), accessed 2026-12-05:
+  https://ncaaorg.s3.amazonaws.com/championships/sports/icehockey/rules/PRXIH_RulesBook.pdf
+
+Checked against it: team size, game length, scoring, rink and goal sizes, face-offs, line
+changes, offside, icing, hand passes, penalties, overtime and the fun fact. The book was read
+in part, by section. The rink diagram's face-off spot placement is approximate.
+
+**Not rulebook facts:** position jobs and locations, viewing tips and glossary slang.
+
+## Volleyball (NCAA women's, 2026 and 2027)
+
+- 2026 and 2027 NCAA Women's Volleyball Rules and Interpretations, accessed 2026-12-05:
+  https://ncaaorg.s3.amazonaws.com/championships/sports/volleyball/rules/women/PRWVB_RulesBook.pdf
+
+Checked against it: scoring, sets, rotation, hits, serving, net and center-line play,
+back-row and libero limits, timeouts, substitutions, court sizes and position numbers. The
+book was read in part, by rule.
+
+**Not rulebook facts:** position jobs (other than the libero's limits), viewing tips and
+glossary slang. Diagrams are original and simplified.

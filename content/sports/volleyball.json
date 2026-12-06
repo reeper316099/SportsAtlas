@@ -1,0 +1,395 @@
+{
+  "id": "volleyball",
+  "name": "Volleyball",
+  "tagline": "Keep the ball off your floor and land it on theirs, in three hits or fewer.",
+  "levelCovered": "NCAA women's indoor volleyball, 2026 and 2027 rules. Men's and international rules differ.",
+  "lastVerified": "2026-12-05",
+  "sources": [
+    {
+      "id": "rb",
+      "title": "2026 and 2027 NCAA Women's Volleyball Rules and Interpretations",
+      "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/volleyball/rules/women/PRWVB_RulesBook.pdf",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "goal": {
+    "title": "The goal",
+    "text": "Win rallies to win [[set|sets]]. A point comes when the ball lands in the opponent's court, or the opponent commits a [[fault|fault]] or is penalized.",
+    "refs": [
+      {
+        "source": "rb",
+        "where": "Rule 8.1.2"
+      }
+    ]
+  },
+  "howItWorks": [
+    {
+      "title": "Every rally scores",
+      "text": "Each [[rally|rally]] gives a point to one team, whoever served.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 8.1.3"
+        }
+      ]
+    },
+    {
+      "title": "Sets and match",
+      "text": "Matches are best of five sets. Sets go to 25 points, and a deciding fifth set to 15, always by at least two with no upper limit.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 8.2 and 8.4.1"
+        }
+      ]
+    },
+    {
+      "title": "Serving and rotating",
+      "text": "The server keeps serving while their team wins rallies. When the receiving team wins one, it takes the [[serve|serve]] and rotates one place clockwise.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 8.1.3 and 10.2.2"
+        }
+      ]
+    },
+    {
+      "title": "Three hits",
+      "text": "A team has up to three hits to send the ball back. A block does not count as one of them.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 14.1.1 and 14.6.2"
+        }
+      ]
+    },
+    {
+      "title": "Six on court",
+      "text": "A team always has six players on court: three in the front row and three in the back.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 5.2.1 and 10.2.1"
+        }
+      ]
+    }
+  ],
+  "scoring": [
+    {
+      "name": "Rally point",
+      "points": 1,
+      "how": "The ball lands in the opponent's court, or the opponent faults or is penalized.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 8.1.2"
+        }
+      ]
+    }
+  ],
+  "fieldOrCourt": {
+    "description": "The court is 18 by 9 meters, split into two 9-meter squares by the center line under the net. An [[attack-line|attack line]] 3 meters from the center marks each front zone. The women's net is 2.24 meters (7 feet 4 1/8 inches) high. Positions are numbered 1 (right back, the server) counterclockwise to 6.",
+    "diagramId": "volleyball-court",
+    "refs": [
+      {
+        "source": "rb",
+        "where": "Rules 1.2, 2.1.2, 5.2.1 and 13.1.1"
+      }
+    ]
+  },
+  "positions": [
+    {
+      "name": "Setter",
+      "job": "Usually takes the second hit and chooses who attacks.",
+      "where": "Near the net."
+    },
+    {
+      "name": "Outside hitter",
+      "job": "Attacks from the left side and often receives serve.",
+      "where": "Left front."
+    },
+    {
+      "name": "Middle blocker",
+      "job": "Blocks across the net and attacks quick sets.",
+      "where": "Middle front."
+    },
+    {
+      "name": "Opposite",
+      "job": "Attacks and blocks on the right side.",
+      "where": "Right front."
+    },
+    {
+      "name": "Libero",
+      "job": "A back-row defense specialist in a contrasting shirt.",
+      "where": "Back row only."
+    },
+    {
+      "name": "Defensive specialist",
+      "job": "Substitutes in for passing and digging.",
+      "where": "Back row."
+    }
+  ],
+  "keyRules": [
+    {
+      "title": "The serve",
+      "text": "The server hits from behind the end line within eight seconds of the referee's signal, with only one toss. The ball may touch the net on its way over.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 13.1 and 15.1.2"
+        }
+      ]
+    },
+    {
+      "title": "Clean hits",
+      "text": "The ball may touch any part of the body but must not be caught or thrown. Blocking a serve is a fault.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 14.2 and 14.6.6"
+        }
+      ]
+    },
+    {
+      "title": "The net",
+      "text": "Touching the net or antenna is a fault when playing the ball or if it interferes with play.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 15.2.1"
+        }
+      ]
+    },
+    {
+      "title": "The center line",
+      "text": "It is a fault to cross it completely and touch the opponent's court with a foot.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 15.2.4"
+        }
+      ]
+    },
+    {
+      "title": "Back-row attacks",
+      "text": "A back-row player may not [[attack|attack]] a ball that is entirely above the net from inside the front zone. Taking off behind the attack line is allowed.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 14.5.4"
+        }
+      ]
+    },
+    {
+      "title": "The libero",
+      "text": "The [[libero|libero]] replaces back-row players, may not [[block|block]], and may not complete an attack on a ball entirely above the net.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 12.1.2 and 12.2.1"
+        }
+      ]
+    },
+    {
+      "title": "Timeouts and substitutions",
+      "text": "Two team timeouts per set (75 seconds by default). Substitutions per set are limited to 15 in Division I and 18 in Divisions II and III.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 11.2 and 11.3.2"
+        }
+      ]
+    }
+  ],
+  "commonPenaltiesOrViolations": [
+    {
+      "name": "Four hits",
+      "what": "A team touches the ball a fourth time before sending it over.",
+      "consequence": "Point to the opponent.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 8.1.2 and 14.4.1"
+        }
+      ]
+    },
+    {
+      "name": "Prolonged contact",
+      "what": "The ball is held, caught or thrown instead of hit cleanly.",
+      "consequence": "Point to the opponent.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 8.1.2 and 14.4.3"
+        }
+      ]
+    },
+    {
+      "name": "Double contact",
+      "what": "A player hits the ball twice in a row in a way the rules do not allow.",
+      "consequence": "Point to the opponent.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 8.1.2 and 14.4.4"
+        }
+      ]
+    },
+    {
+      "name": "Net fault",
+      "what": "Touching the net while playing the ball.",
+      "consequence": "Point to the opponent.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 8.1.2 and 15.2.1"
+        }
+      ]
+    },
+    {
+      "name": "Center-line fault",
+      "what": "A foot lands completely across the center line.",
+      "consequence": "Point to the opponent.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 8.1.2 and 15.2.4"
+        }
+      ]
+    },
+    {
+      "name": "Service fault",
+      "what": "The serve goes out, under the net or fails to cross it.",
+      "consequence": "Point and serve to the opponent.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 13.2.1"
+        }
+      ]
+    }
+  ],
+  "howToWatch": [
+    "Watch the setter's hands to guess where the ball goes next.",
+    "Count the hits: pass, set, attack is the usual pattern.",
+    "Spot the libero by the different shirt.",
+    "At the net, watch the blockers move before the attacker swings.",
+    "Watch the rotation: it decides which hitters are in the front row.",
+    "Look for tips: soft touches over a block into open floor."
+  ],
+  "quiz": [
+    {
+      "prompt": "Points needed to win the first set (by two)?",
+      "choices": [
+        "15",
+        "21",
+        "25"
+      ],
+      "answer": 2,
+      "explanation": "Sets one to four go to 25."
+    },
+    {
+      "prompt": "A deciding fifth set goes to:",
+      "choices": [
+        "15",
+        "21",
+        "25"
+      ],
+      "answer": 0,
+      "explanation": "Fifteen, by two."
+    },
+    {
+      "prompt": "How many sets win a match?",
+      "choices": [
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "answer": 1,
+      "explanation": "Best of five."
+    },
+    {
+      "prompt": "Does a block count as one of the three hits?",
+      "choices": [
+        "Yes",
+        "No",
+        "Only if the ball stays up"
+      ],
+      "answer": 1,
+      "explanation": "After a block a team still has three."
+    },
+    {
+      "prompt": "May the libero block?",
+      "choices": [
+        "Yes",
+        "No",
+        "Only in the fifth set"
+      ],
+      "answer": 1,
+      "explanation": "The libero may not block or attempt to."
+    },
+    {
+      "prompt": "A serve clips the net and lands in. It is:",
+      "choices": [
+        "A fault",
+        "Still in play",
+        "Replayed"
+      ],
+      "answer": 1,
+      "explanation": "The ball may touch the net while crossing."
+    }
+  ],
+  "cheatSheet": [
+    {
+      "heading": "Match",
+      "lines": [
+        "Best of 5",
+        "25 points, 5th set 15",
+        "Win by 2"
+      ]
+    },
+    {
+      "heading": "Rally",
+      "lines": [
+        "Every rally scores",
+        "Win on receive: rotate clockwise",
+        "3 hits plus block"
+      ]
+    },
+    {
+      "heading": "Court",
+      "lines": [
+        "18 x 9 m",
+        "Attack line 3 m",
+        "Net 2.24 m (women)"
+      ]
+    },
+    {
+      "heading": "Faults",
+      "lines": [
+        "Catch or double",
+        "Net while playing",
+        "Foot fully over center line"
+      ]
+    },
+    {
+      "heading": "Libero",
+      "lines": [
+        "Back row only",
+        "No block"
+      ]
+    }
+  ],
+  "funFacts": [
+    {
+      "title": "No ceiling on the score",
+      "text": "A set has no point cap: it continues until one team leads by two.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 8.2.3"
+        }
+      ]
+    }
+  ]
+}

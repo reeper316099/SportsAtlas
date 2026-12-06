@@ -1,0 +1,72 @@
+[
+  {
+    "id": "set",
+    "term": "Set",
+    "definition": "One game within a match, to 25 points (15 in the fifth). Also the pass that sets up an attack.",
+    "example": "They won the third set.",
+    "aliases": []
+  },
+  {
+    "id": "fault",
+    "term": "Fault",
+    "definition": "Any action that breaks the playing rules.",
+    "example": "The referee called a fault.",
+    "aliases": []
+  },
+  {
+    "id": "rally",
+    "term": "Rally",
+    "definition": "Play from the serve until a point is awarded.",
+    "example": "A long rally.",
+    "aliases": []
+  },
+  {
+    "id": "serve",
+    "term": "Serve",
+    "definition": "The hit from behind the end line that starts a rally.",
+    "example": "She has a strong serve.",
+    "aliases": [
+      "service"
+    ]
+  },
+  {
+    "id": "attack-line",
+    "term": "Attack line",
+    "definition": "The line 3 meters from the center that bounds the front zone.",
+    "example": "He took off behind the attack line.",
+    "aliases": [
+      "ten-foot line"
+    ]
+  },
+  {
+    "id": "attack",
+    "term": "Attack",
+    "definition": "Any hit, other than a serve or block, that sends the ball at the opponent.",
+    "example": "A hard attack down the line.",
+    "aliases": [
+      "spike",
+      "kill"
+    ]
+  },
+  {
+    "id": "libero",
+    "term": "Libero",
+    "definition": "A back-row defensive specialist with special replacement rules.",
+    "example": "The libero dug it.",
+    "aliases": []
+  },
+  {
+    "id": "block",
+    "term": "Block",
+    "definition": "A play at the net, reaching above it, to stop the opponent's attack.",
+    "example": "A solo block.",
+    "aliases": []
+  },
+  {
+    "id": "dig",
+    "term": "Dig",
+    "definition": "Keeping an attacked ball off the floor.",
+    "example": "What a dig.",
+    "aliases": []
+  }
+]

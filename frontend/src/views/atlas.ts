@@ -24,6 +24,6 @@ export function atlas(guides: Guide[]): Node[] {
         ),
       ),
     ),
-    h("p", { class: "muted" }, "Ice hockey, tennis and volleyball are planned."),
+    h("p", { class: "muted" }, "Tennis is planned."),
   ];
 }

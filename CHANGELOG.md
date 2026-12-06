@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- New: ice hockey and volleyball guides checked against the NCAA rule books.
+- New: Players screens with season leaders, search, unit groups, per-game trend and the plays that name each player; player names in play text and box scores link to those pages.
+
 - New: basketball, soccer and baseball guides checked against official rulebooks, and cheat sheet export as a web page.
 - Fixed: the green full-screen button on macOS was greyed out.
 - New: an original app icon.
