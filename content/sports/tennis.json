@@ -1,0 +1,396 @@
+{
+  "id": "tennis",
+  "name": "Tennis",
+  "tagline": "Hit the ball over the net and into the court one more time than your opponent.",
+  "levelCovered": "ITF Rules of Tennis, 2026. College and professional events may use approved alternative scoring.",
+  "lastVerified": "2026-12-05",
+  "sources": [
+    {
+      "id": "rb",
+      "title": "ITF Rules of Tennis 2026",
+      "url": "https://www.itftennis.com/media/7221/2026-rules-of-tennis-english.pdf",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "goal": {
+    "title": "The goal",
+    "text": "Win points to win [[game|games]], games to win [[set|sets]], and sets to win the match.",
+    "refs": [
+      {
+        "source": "rb",
+        "where": "Rules 5 to 7"
+      }
+    ]
+  },
+  "howItWorks": [
+    {
+      "title": "Singles and doubles",
+      "text": "One player against one, or two against two.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 1 and 15"
+        }
+      ]
+    },
+    {
+      "title": "Serving",
+      "text": "One player serves for a whole game, starting from the right half and alternating. The [[serve|serve]] must land in the diagonally opposite service court, and the server gets a second try after a [[fault|fault]].",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 14, 17 and 20"
+        }
+      ]
+    },
+    {
+      "title": "Game scores",
+      "text": "Points are called love (none), 15, 30, 40 and game, server's score first. At three points each it is [[deuce|deuce]], and a player must then win two points in a row.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 5"
+        }
+      ]
+    },
+    {
+      "title": "Sets",
+      "text": "A set goes to six games with a margin of two. In a tie-break set, a [[tie-break|tie-break]] is played at six games all.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 6"
+        }
+      ]
+    },
+    {
+      "title": "Matches",
+      "text": "A match is best of three sets or best of five.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 7"
+        }
+      ]
+    },
+    {
+      "title": "Changing ends",
+      "text": "Players swap ends after the first, third and every later odd game of a set, and every six points in a tie-break.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 10"
+        }
+      ]
+    }
+  ],
+  "scoring": [
+    {
+      "name": "Point",
+      "points": 1,
+      "how": "The opponent fails to make a good return, or serves two faults. Games are counted 15, 30, 40.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 5 and 24"
+        }
+      ]
+    }
+  ],
+  "fieldOrCourt": {
+    "description": "The court is 78 feet long, 27 feet wide for singles and 36 feet for doubles. The net is 3 feet high at the center and 3 1/2 feet at the posts. [[service-line|Service lines]] run 21 feet from the net, and each [[baseline|baseline]] has a small center mark.",
+    "diagramId": "tennis-court",
+    "refs": [
+      {
+        "source": "rb",
+        "where": "Rule 1"
+      }
+    ]
+  },
+  "positions": [
+    {
+      "name": "Server",
+      "job": "Starts each point.",
+      "where": "Behind the baseline, alternating halves."
+    },
+    {
+      "name": "Receiver",
+      "job": "Returns the serve after it bounces.",
+      "where": "Anywhere on the other side of the net."
+    },
+    {
+      "name": "Server's partner",
+      "job": "Doubles only: covers part of the court.",
+      "where": "Anywhere on the server's side, often near the net."
+    },
+    {
+      "name": "Receiver's partner",
+      "job": "Doubles only: covers part of the court.",
+      "where": "Anywhere on the receiver's side."
+    }
+  ],
+  "keyRules": [
+    {
+      "title": "Lines are in",
+      "text": "A ball that touches a line counts as inside the court that line bounds.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 12"
+        }
+      ]
+    },
+    {
+      "title": "One bounce",
+      "text": "The ball must be returned before it bounces twice. A serve must bounce before it is returned.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 24"
+        }
+      ]
+    },
+    {
+      "title": "Service let",
+      "text": "A serve that clips the net and is otherwise good is a [[let|let]]: that serve is taken again.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 22"
+        }
+      ]
+    },
+    {
+      "title": "Do not touch the net",
+      "text": "A player, racket or clothing touching the net or the opponent's court while the ball is in play loses the point.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 24"
+        }
+      ]
+    },
+    {
+      "title": "Time between points",
+      "text": "Up to 25 seconds between points, 90 seconds at a change of ends and 120 seconds between sets.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 29"
+        }
+      ]
+    },
+    {
+      "title": "Alternative scoring",
+      "text": "Approved options include [[no-ad|no-ad]] games and a match tie-break in place of a final set.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Appendix VI"
+        }
+      ]
+    }
+  ],
+  "commonPenaltiesOrViolations": [
+    {
+      "name": "Foot fault",
+      "what": "The server touches the baseline or court, or crosses the allowed area, during the service motion.",
+      "consequence": "The serve is a fault.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 18 and 19"
+        }
+      ]
+    },
+    {
+      "name": "Double fault",
+      "what": "Both serves are faults.",
+      "consequence": "The server loses the point.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 24"
+        }
+      ]
+    },
+    {
+      "name": "Two bounces",
+      "what": "The ball bounces twice before it is returned.",
+      "consequence": "Point lost.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 24"
+        }
+      ]
+    },
+    {
+      "name": "Touching the net",
+      "what": "Contact with the net while the ball is in play.",
+      "consequence": "Point lost.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 24"
+        }
+      ]
+    },
+    {
+      "name": "Hitting before the net",
+      "what": "Striking the ball before it has passed to your side.",
+      "consequence": "Point lost.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 24"
+        }
+      ]
+    },
+    {
+      "name": "Both partners hit",
+      "what": "In doubles, both players touch the ball on one return.",
+      "consequence": "Point lost.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 24"
+        }
+      ]
+    },
+    {
+      "name": "Deliberate hindrance",
+      "what": "Deliberately getting in the opponent's way.",
+      "consequence": "The hindered player wins the point.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 26"
+        }
+      ]
+    }
+  ],
+  "howToWatch": [
+    "Listen for the score: the server's points come first.",
+    "Compare first and second serves; the second is usually safer.",
+    "Watch where players recover to after each shot.",
+    "A break of serve, winning the game as receiver, often shapes a set.",
+    "At deuce, watch how each player changes tactics.",
+    "In doubles, watch the player at the net for sudden moves."
+  ],
+  "quiz": [
+    {
+      "prompt": "After 30, the next point score is called:",
+      "choices": [
+        "35",
+        "40",
+        "45"
+      ],
+      "answer": 1,
+      "explanation": "The order is 15, 30, 40, game."
+    },
+    {
+      "prompt": "At deuce, how many points in a row win the game?",
+      "choices": [
+        "One",
+        "Two",
+        "Three"
+      ],
+      "answer": 1,
+      "explanation": "Two consecutive points."
+    },
+    {
+      "prompt": "Games needed to win a set, with a margin of two:",
+      "choices": [
+        "Four",
+        "Six",
+        "Eight"
+      ],
+      "answer": 1,
+      "explanation": "Six, by two."
+    },
+    {
+      "prompt": "A ball that touches the line is:",
+      "choices": [
+        "In",
+        "Out",
+        "Replayed"
+      ],
+      "answer": 0,
+      "explanation": "Lines are part of the court."
+    },
+    {
+      "prompt": "A good serve that clips the net is:",
+      "choices": [
+        "A fault",
+        "A let",
+        "The receiver's point"
+      ],
+      "answer": 1,
+      "explanation": "That serve is taken again."
+    },
+    {
+      "prompt": "Maximum time between points:",
+      "choices": [
+        "15 seconds",
+        "25 seconds",
+        "40 seconds"
+      ],
+      "answer": 1,
+      "explanation": "Twenty-five seconds."
+    }
+  ],
+  "cheatSheet": [
+    {
+      "heading": "Game",
+      "lines": [
+        "Love, 15, 30, 40, game",
+        "Deuce: win 2 in a row"
+      ]
+    },
+    {
+      "heading": "Set and match",
+      "lines": [
+        "6 games, win by 2",
+        "Tie-break at 6-6: to 7, by 2",
+        "Best of 3 or 5"
+      ]
+    },
+    {
+      "heading": "Serve",
+      "lines": [
+        "Two tries",
+        "Into the diagonal box",
+        "Net and in: let"
+      ]
+    },
+    {
+      "heading": "Court",
+      "lines": [
+        "78 ft long",
+        "Singles 27 ft, doubles 36 ft",
+        "Net 3 ft at center"
+      ]
+    },
+    {
+      "heading": "Time",
+      "lines": [
+        "25 s between points",
+        "90 s change of ends",
+        "120 s set break"
+      ]
+    }
+  ],
+  "funFacts": [
+    {
+      "title": "A bird in the way",
+      "text": "If the ball in play hits a passing bird, the point is replayed.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 26, Case 3"
+        }
+      ]
+    }
+  ]
+}

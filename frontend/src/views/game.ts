@@ -1,6 +1,7 @@
 import { api } from "../bridge";
 import { h } from "../dom";
 import { clock, periodName } from "../football";
+import { formatDate, formatOpponent } from "../format";
 import { gameTabs, type GameTab } from "../route";
 import type { GameData, Guide, Term } from "../schema";
 import { chanceView } from "./chance";
@@ -109,6 +110,12 @@ export function gamePage(id: number, tab: GameTab, guides: Guide[]): Node[] {
           ]
         : [];
       root.replaceChildren(
+        // Screen readers jump between headings; the scoreboard already shows this visually.
+        h(
+          "h2",
+          { class: "sr-only" },
+          `${formatOpponent(game.summary)}, ${formatDate(game.summary.date)}: ${labels[tab]}`,
+        ),
         gameBoard(game),
         ...warnings,
         h(

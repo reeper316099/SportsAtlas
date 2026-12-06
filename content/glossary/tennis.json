@@ -1,0 +1,89 @@
+[
+  {
+    "id": "game",
+    "term": "Game",
+    "definition": "A group of points won by one side, counted 15, 30, 40, game.",
+    "example": "She leads three games to one.",
+    "aliases": []
+  },
+  {
+    "id": "set",
+    "term": "Set",
+    "definition": "A group of games, usually the first to six by two.",
+    "example": "He took the first set.",
+    "aliases": []
+  },
+  {
+    "id": "serve",
+    "term": "Serve",
+    "definition": "The shot that starts a point.",
+    "example": "A fast serve down the middle.",
+    "aliases": [
+      "service"
+    ]
+  },
+  {
+    "id": "fault",
+    "term": "Fault",
+    "definition": "A serve that does not count; two in a row lose the point.",
+    "example": "First serve was a fault.",
+    "aliases": [
+      "double fault"
+    ]
+  },
+  {
+    "id": "deuce",
+    "term": "Deuce",
+    "definition": "The score once each side has three points.",
+    "example": "Back to deuce.",
+    "aliases": [
+      "advantage"
+    ]
+  },
+  {
+    "id": "tie-break",
+    "term": "Tie-break",
+    "definition": "A game to seven points, by two, that decides a set at six games all.",
+    "example": "It went to a tie-break.",
+    "aliases": [
+      "tiebreak"
+    ]
+  },
+  {
+    "id": "let",
+    "term": "Let",
+    "definition": "A stoppage where the serve or point is played again.",
+    "example": "Net cord: let.",
+    "aliases": []
+  },
+  {
+    "id": "baseline",
+    "term": "Baseline",
+    "definition": "The line at each end of the court.",
+    "example": "A rally from the baseline.",
+    "aliases": []
+  },
+  {
+    "id": "service-line",
+    "term": "Service line",
+    "definition": "The line that marks the back of the service courts.",
+    "example": "Short of the service line.",
+    "aliases": []
+  },
+  {
+    "id": "no-ad",
+    "term": "No-ad",
+    "definition": "A game format where one deciding point is played at deuce.",
+    "example": "College events may play no-ad.",
+    "aliases": []
+  },
+  {
+    "id": "break",
+    "term": "Break of serve",
+    "definition": "Winning a game as the receiver.",
+    "example": "A break in the third game.",
+    "aliases": [
+      "break point"
+    ]
+  }
+]

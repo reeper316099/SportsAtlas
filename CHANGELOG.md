@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Fixed: the Schedule's season totals tiles had picked up the Players styling.
+- Fixed: game screens now have a heading for screen readers.
+- New: tests for offline use, the content security policy, file path handling and the main screen flows.
+- New: tennis guide checked against the 2026 ITF Rules of Tennis.
 - New: release packaging for macOS, Windows and Linux (demo data only) with checksums and install steps.
 - New: ice hockey and volleyball guides checked against the NCAA rule books.
 - New: Players screens with season leaders, search, unit groups, per-game trend and the plays that name each player; player names in play text and box scores link to those pages.
