@@ -246,6 +246,10 @@ dialog {
   gap: 8px;
 }
 
+.controls input[type="search"] {
+  min-width: 260px;
+}
+
 select {
   font: inherit;
   color: var(--text);
