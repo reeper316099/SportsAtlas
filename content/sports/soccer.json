@@ -1,0 +1,373 @@
+{
+  "id": "soccer",
+  "name": "Soccer",
+  "tagline": "Get the ball into the other goal without using your hands or arms.",
+  "levelCovered": "IFAB Laws of the Game 2026/27, adult matches. Competitions, youth and US college soccer can differ.",
+  "lastVerified": "2026-12-05",
+  "sources": [
+    {
+      "id": "rb",
+      "title": "IFAB Laws of the Game 2026/27",
+      "url": "https://downloads.theifab.com/downloads/laws-of-the-game-202627-single-pages?l=en",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "goal": {
+    "title": "The goal",
+    "text": "Two teams of up to 11, one of them the [[goalkeeper|goalkeeper]], try to score more goals than each other. A team needs at least seven players for a match to go on.",
+    "refs": [
+      {
+        "source": "rb",
+        "where": "Laws 3 and 10"
+      }
+    ]
+  },
+  "howItWorks": [
+    {
+      "title": "Two halves",
+      "text": "A match is two halves of 45 minutes with a break of up to 15 minutes. The clock keeps running, and the referee adds [[added-time|added time]] for time lost.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Law 7"
+        }
+      ]
+    },
+    {
+      "title": "Kickoff",
+      "text": "Each half, and play after every goal, starts with a [[kickoff|kickoff]] from the center spot. Teams change ends at halftime.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Law 8"
+        }
+      ]
+    },
+    {
+      "title": "When the ball leaves",
+      "text": "The ball is out only when all of it crosses a line. Over a side line it comes back with a [[throw-in|throw-in]]. Over a goal line it is a [[goal-kick|goal kick]] or a [[corner-kick|corner kick]], depending on who touched it last.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Laws 9, 15, 16 and 17"
+        }
+      ]
+    },
+    {
+      "title": "Draws",
+      "text": "A match can end level. When a winner is required, competitions may use extra time, a [[shootout|penalty shootout]] or, over two legs, away goals.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Law 10"
+        }
+      ]
+    },
+    {
+      "title": "Substitutions",
+      "text": "Official competitions allow up to five substitutes, with limits set by the competition.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Law 3"
+        }
+      ]
+    }
+  ],
+  "scoring": [
+    {
+      "name": "Goal",
+      "points": 1,
+      "how": "The whole ball crosses the goal line between the posts and under the bar, with no offence by the scoring team.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Law 10"
+        }
+      ]
+    }
+  ],
+  "fieldOrCourt": {
+    "description": "The pitch is a rectangle 90 to 120 m long and 45 to 90 m wide. Each goal is 7.32 m wide and 2.44 m high. The [[penalty-area|penalty area]] reaches 16.5 m out, and the penalty mark is 11 m from goal.",
+    "diagramId": "soccer-pitch",
+    "refs": [
+      {
+        "source": "rb",
+        "where": "Law 1"
+      }
+    ]
+  },
+  "positions": [
+    {
+      "name": "Goalkeeper",
+      "job": "Guards the goal and may use hands inside their own penalty area.",
+      "where": "In front of the goal."
+    },
+    {
+      "name": "Center backs",
+      "job": "Mark attackers and clear danger.",
+      "where": "The middle of the defense."
+    },
+    {
+      "name": "Full backs",
+      "job": "Defend the sides and often join attacks.",
+      "where": "Left and right of the defense."
+    },
+    {
+      "name": "Midfielders",
+      "job": "Link defense and attack, win the ball and set up chances.",
+      "where": "The middle of the pitch."
+    },
+    {
+      "name": "Wingers",
+      "job": "Attack down the sides and cross or cut inside.",
+      "where": "Wide and forward."
+    },
+    {
+      "name": "Strikers",
+      "job": "The main goal scorers.",
+      "where": "Closest to the other goal."
+    }
+  ],
+  "keyRules": [
+    {
+      "title": "Offside",
+      "text": "A player is in an [[offside|offside position]] if they are in the other half and nearer the goal line than both the ball and the second-last opponent. Level is not offside. Being there is only an offence if they get involved in play.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Law 11"
+        }
+      ]
+    },
+    {
+      "title": "No offside from some restarts",
+      "text": "You cannot be offside when you receive the ball directly from a goal kick, throw-in or corner kick.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Law 11"
+        }
+      ]
+    },
+    {
+      "title": "Handball",
+      "text": "Deliberately playing the ball with a hand or arm, or making your body unnaturally bigger with it, is an offence. Not every touch counts.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Law 12"
+        }
+      ]
+    },
+    {
+      "title": "Goalkeeper time limit",
+      "text": "A goalkeeper who holds the ball for more than eight seconds gives the other team a corner kick.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Laws 12 and 17"
+        }
+      ]
+    },
+    {
+      "title": "Cards",
+      "text": "A [[yellow-card|yellow card]] is a caution. A [[red-card|red card]], or a second yellow, sends the player off.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Law 12"
+        }
+      ]
+    }
+  ],
+  "commonPenaltiesOrViolations": [
+    {
+      "name": "Direct free kick foul",
+      "what": "A careless, reckless or too forceful trip, push, kick or tackle, holding, or handball.",
+      "consequence": "A [[direct-free-kick|direct free kick]], which can score straight away.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Laws 12 and 13"
+        }
+      ]
+    },
+    {
+      "name": "Penalty-area foul",
+      "what": "A direct free kick offence by a defender inside their own penalty area.",
+      "consequence": "A [[penalty-kick|penalty kick]].",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Law 14"
+        }
+      ]
+    },
+    {
+      "name": "Offside",
+      "what": "Getting involved in play from an offside position.",
+      "consequence": "An [[indirect-free-kick|indirect free kick]] to the other team.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Law 11"
+        }
+      ]
+    },
+    {
+      "name": "Simulation",
+      "what": "Trying to fool the referee, such as pretending to be fouled.",
+      "consequence": "A yellow card.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Law 12"
+        }
+      ]
+    },
+    {
+      "name": "Serious foul play",
+      "what": "A dangerous, excessive challenge.",
+      "consequence": "A red card.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Law 12"
+        }
+      ]
+    },
+    {
+      "name": "Foul throw",
+      "what": "A throw-in not taken with both hands from behind and over the head.",
+      "consequence": "The other team takes the throw-in.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Law 15"
+        }
+      ]
+    }
+  ],
+  "howToWatch": [
+    "Look at the shape without the ball: how deep and how compact is each team?",
+    "Watch the last defenders. Their line decides [[offside|offside]].",
+    "Notice [[pressing|pressing]]: when does a team chase the ball high up?",
+    "Follow runs by players who do not get the ball; they pull defenders away.",
+    "Treat corners and free kicks as rehearsed plays.",
+    "When the referee lets a foul go because the fouled team still has a good chance, that is [[advantage|advantage]]."
+  ],
+  "quiz": [
+    {
+      "prompt": "How long is each half?",
+      "choices": [
+        "30 minutes",
+        "45 minutes",
+        "60 minutes"
+      ],
+      "answer": 1,
+      "explanation": "Two halves of 45 minutes."
+    },
+    {
+      "prompt": "A player level with the second-last opponent is:",
+      "choices": [
+        "Offside",
+        "Not offside"
+      ],
+      "answer": 1,
+      "explanation": "Level is not offside."
+    },
+    {
+      "prompt": "Can you be offside receiving directly from a throw-in?",
+      "choices": [
+        "Yes",
+        "No"
+      ],
+      "answer": 1,
+      "explanation": "No offence from a throw-in, goal kick or corner."
+    },
+    {
+      "prompt": "An indirect free kick goes straight into the other goal without a touch. Result?",
+      "choices": [
+        "Goal",
+        "Goal kick",
+        "Corner kick"
+      ],
+      "answer": 1,
+      "explanation": "An indirect kick needs another touch before it can score."
+    },
+    {
+      "prompt": "What does a second yellow card in one match mean?",
+      "choices": [
+        "A warning",
+        "The player is sent off"
+      ],
+      "answer": 1,
+      "explanation": "A second caution is a sending-off offence."
+    },
+    {
+      "prompt": "A goalkeeper holds the ball for more than eight seconds. Result?",
+      "choices": [
+        "Corner kick",
+        "Penalty kick",
+        "Throw-in"
+      ],
+      "answer": 0,
+      "explanation": "The other team gets a corner kick."
+    }
+  ],
+  "cheatSheet": [
+    {
+      "heading": "Basics",
+      "lines": [
+        "11 v 11, minimum 7",
+        "2 × 45 min + added time",
+        "Goal = 1; draws possible"
+      ]
+    },
+    {
+      "heading": "Sizes",
+      "lines": [
+        "Goal 7.32 × 2.44 m",
+        "Penalty area 16.5 m",
+        "Penalty mark 11 m"
+      ]
+    },
+    {
+      "heading": "Offside",
+      "lines": [
+        "Beyond ball and second-last opponent",
+        "Level is fine",
+        "Not from throw-in, goal kick, corner"
+      ]
+    },
+    {
+      "heading": "Restarts",
+      "lines": [
+        "Side line: throw-in",
+        "Goal line, attacker last: goal kick",
+        "Goal line, defender last: corner"
+      ]
+    },
+    {
+      "heading": "Discipline",
+      "lines": [
+        "Yellow: caution",
+        "Red or two yellows: off",
+        "Foul in own box: penalty"
+      ]
+    }
+  ],
+  "funFacts": [
+    {
+      "title": "Hands score nothing",
+      "text": "A goalkeeper who throws the ball straight into the other goal gets no goal; the other side takes a goal kick.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Law 10"
+        }
+      ]
+    }
+  ]
+}

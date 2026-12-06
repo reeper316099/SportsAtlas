@@ -1,0 +1,130 @@
+[
+  {
+    "id": "goalkeeper",
+    "term": "Goalkeeper",
+    "definition": "The one player per team who may handle the ball, inside their own penalty area.",
+    "example": "The keeper catches the cross.",
+    "aliases": [
+      "keeper"
+    ]
+  },
+  {
+    "id": "added-time",
+    "term": "Added time",
+    "definition": "Extra minutes at the end of a half to make up for stoppages.",
+    "example": "Four minutes of added time.",
+    "aliases": [
+      "stoppage time"
+    ]
+  },
+  {
+    "id": "kickoff",
+    "term": "Kickoff",
+    "definition": "The kick from the center spot that starts play.",
+    "example": "Kickoff after the goal.",
+    "aliases": []
+  },
+  {
+    "id": "throw-in",
+    "term": "Throw-in",
+    "definition": "A two-handed throw that returns the ball from the side line.",
+    "example": "A long throw-in into the box.",
+    "aliases": []
+  },
+  {
+    "id": "goal-kick",
+    "term": "Goal kick",
+    "definition": "A kick from the goal area after an attacker puts the ball over the goal line.",
+    "example": "The keeper takes the goal kick.",
+    "aliases": []
+  },
+  {
+    "id": "corner-kick",
+    "term": "Corner kick",
+    "definition": "A kick from the corner after a defender puts the ball over their own goal line.",
+    "example": "A header from the corner.",
+    "aliases": [
+      "corner"
+    ]
+  },
+  {
+    "id": "shootout",
+    "term": "Penalty shootout",
+    "definition": "Alternate penalty kicks used to decide a winner after a draw.",
+    "example": "It went to a shootout.",
+    "aliases": []
+  },
+  {
+    "id": "penalty-area",
+    "term": "Penalty area",
+    "definition": "The large box in front of each goal.",
+    "example": "Fouled inside the box.",
+    "aliases": [
+      "box",
+      "18-yard box"
+    ]
+  },
+  {
+    "id": "offside",
+    "term": "Offside",
+    "definition": "Being too far forward when a teammate plays the ball, and then getting involved.",
+    "example": "Flagged for offside.",
+    "aliases": []
+  },
+  {
+    "id": "yellow-card",
+    "term": "Yellow card",
+    "definition": "A formal caution.",
+    "example": "Booked for a late tackle.",
+    "aliases": [
+      "booking",
+      "caution"
+    ]
+  },
+  {
+    "id": "red-card",
+    "term": "Red card",
+    "definition": "The player must leave and is not replaced.",
+    "example": "Down to ten after the red.",
+    "aliases": [
+      "sent off"
+    ]
+  },
+  {
+    "id": "direct-free-kick",
+    "term": "Direct free kick",
+    "definition": "A free kick that can score straight into the goal.",
+    "example": "He curled the direct free kick in.",
+    "aliases": []
+  },
+  {
+    "id": "indirect-free-kick",
+    "term": "Indirect free kick",
+    "definition": "A free kick that needs another player's touch before a goal counts.",
+    "example": "The referee's arm stays up.",
+    "aliases": []
+  },
+  {
+    "id": "penalty-kick",
+    "term": "Penalty kick",
+    "definition": "A shot from the penalty mark against only the goalkeeper.",
+    "example": "She scored the penalty.",
+    "aliases": [
+      "spot kick"
+    ]
+  },
+  {
+    "id": "pressing",
+    "term": "Pressing",
+    "definition": "Hurrying the opponent to win the ball back.",
+    "example": "They pressed high.",
+    "aliases": []
+  },
+  {
+    "id": "advantage",
+    "term": "Advantage",
+    "definition": "The referee lets play go on because stopping would hurt the fouled team.",
+    "example": "Good advantage, and they score.",
+    "aliases": []
+  }
+]

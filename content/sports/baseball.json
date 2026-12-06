@@ -1,0 +1,374 @@
+{
+  "id": "baseball",
+  "name": "Baseball",
+  "tagline": "Hit the ball, run around four bases, and get home more often than the other team.",
+  "levelCovered": "NCAA college baseball, 2027 and 2028 rules (used from the 2027 season). Professional rules differ.",
+  "lastVerified": "2026-12-05",
+  "sources": [
+    {
+      "id": "rb",
+      "title": "2027 and 2028 NCAA Baseball Rules",
+      "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/baseball/rules/PRMBA_RulesBook.pdf",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "goal": {
+    "title": "The goal",
+    "text": "Two teams of nine take turns batting and fielding. The batting team scores [[run|runs]]; the team with more at the end wins.",
+    "refs": [
+      {
+        "source": "rb",
+        "where": "Rule 1-1"
+      }
+    ]
+  },
+  "howItWorks": [
+    {
+      "title": "Innings and outs",
+      "text": "Each [[inning|inning]] gives both teams a turn at bat. A turn ends after three [[out|outs]]. A game is normally nine innings.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 1-1 and 5-8"
+        }
+      ]
+    },
+    {
+      "title": "Pitcher against batter",
+      "text": "The pitcher throws to a batter, building a [[count|count]] of balls and [[strike|strikes]]. The batter tries to reach base.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 7-4 and 7-5"
+        }
+      ]
+    },
+    {
+      "title": "Reaching base",
+      "text": "A batter can reach base with a fair hit, four balls (a [[walk|walk]]), being hit by a pitch, and some other ways.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 8-2"
+        }
+      ]
+    },
+    {
+      "title": "Running the bases",
+      "text": "Runners go to first, second, third and home, in that order.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 5-6 and 8-1"
+        }
+      ]
+    },
+    {
+      "title": "Ties and early endings",
+      "text": "A tie after nine brings extra innings. Conferences may start each extra half with a runner on second, and may agree to stop a game after seven innings with a 10-run lead.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 5-8"
+        }
+      ]
+    }
+  ],
+  "scoring": [
+    {
+      "name": "Run",
+      "points": 1,
+      "how": "A batter becomes a runner and touches all the bases legally, ending at [[home-plate|home plate]].",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 5-6"
+        }
+      ]
+    }
+  ],
+  "fieldOrCourt": {
+    "description": "The [[infield|infield]] is a square with 90 feet between bases. The pitcher's rubber is 60 feet 6 inches from home plate, which is 17 inches wide. Outfield fences vary; the book recommends 330 feet down the lines and 400 to center.",
+    "diagramId": "baseball-field",
+    "refs": [
+      {
+        "source": "rb",
+        "where": "Rules 1-2, 1-6 and 1-8"
+      }
+    ]
+  },
+  "positions": [
+    {
+      "name": "Pitcher",
+      "job": "Throws to the batter.",
+      "where": "The mound, in the middle of the infield."
+    },
+    {
+      "name": "Catcher",
+      "job": "Receives pitches and directs the defense.",
+      "where": "Behind home plate."
+    },
+    {
+      "name": "First baseman",
+      "job": "Takes throws to retire batters.",
+      "where": "Near first base."
+    },
+    {
+      "name": "Second baseman",
+      "job": "Fields the right side and turns double plays.",
+      "where": "Between first and second."
+    },
+    {
+      "name": "Shortstop",
+      "job": "Covers the busiest part of the infield.",
+      "where": "Between second and third."
+    },
+    {
+      "name": "Third baseman",
+      "job": "Handles hard-hit balls and long throws.",
+      "where": "Near third base."
+    },
+    {
+      "name": "Outfielders",
+      "job": "Left, center and right fielders catch fly balls and back up throws.",
+      "where": "The grass beyond the infield."
+    },
+    {
+      "name": "Designated hitter",
+      "job": "Bats in place of a player, usually the pitcher, without having to field.",
+      "where": "In the batting order only."
+    }
+  ],
+  "keyRules": [
+    {
+      "title": "Strikes",
+      "text": "A strike is a swing and miss, a pitch in the [[strike-zone|strike zone]] that is not swung at, or a [[foul-ball|foul]] when the batter has fewer than two strikes.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 7-4"
+        }
+      ]
+    },
+    {
+      "title": "Balls and walks",
+      "text": "A pitch outside the zone that the batter lets go is a ball. Four balls send the batter to first.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 7-5 and 8-2"
+        }
+      ]
+    },
+    {
+      "title": "Pitch clock",
+      "text": "The pitcher must start the motion for each pitch within 20 seconds, or a ball is called.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 7-5 and 9-2"
+        }
+      ]
+    },
+    {
+      "title": "Force plays",
+      "text": "When the batter becoming a runner means a runner has to move up, a fielder only needs the ball and the base: a [[force-play|force play]].",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 2-33"
+        }
+      ]
+    },
+    {
+      "title": "Infield fly",
+      "text": "With runners on first and second, or the bases loaded, and fewer than two outs, an easy fair pop-up to an infielder can be ruled an [[infield-fly|infield fly]] and the batter is out.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 2-48"
+        }
+      ]
+    }
+  ],
+  "commonPenaltiesOrViolations": [
+    {
+      "name": "Balk",
+      "what": "An illegal move by the pitcher with runners on base.",
+      "consequence": "Each runner advances one base.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rules 2-3 and 9-3"
+        }
+      ]
+    },
+    {
+      "name": "Pitch-clock violation",
+      "what": "The pitcher does not start in time.",
+      "consequence": "A ball is added to the count.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 7-5"
+        }
+      ]
+    },
+    {
+      "name": "Batter not ready",
+      "what": "The batter is not in the box and ready in time.",
+      "consequence": "A strike is added.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 7-4"
+        }
+      ]
+    },
+    {
+      "name": "Leaning into a pitch",
+      "what": "A batter deliberately gets hit.",
+      "consequence": "No free base; it can be called a strike.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 8-2"
+        }
+      ]
+    },
+    {
+      "name": "Missing a base",
+      "what": "A runner skips a base while advancing or going back.",
+      "consequence": "The runner can be put out.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 8-1"
+        }
+      ]
+    }
+  ],
+  "howToWatch": [
+    "Read the count. Ahead in the count, the batter can wait for a good pitch.",
+    "Count outs and runners; together they decide almost every choice.",
+    "Watch fielders move before the pitch for each batter.",
+    "Look for pitch types: speed and movement change together.",
+    "With a runner on first, watch for a steal or a [[double-play|double play]].",
+    "Late in a game, watch the [[bullpen|bullpen]] to see who may come in."
+  ],
+  "quiz": [
+    {
+      "prompt": "How many outs end a team's turn at bat?",
+      "choices": [
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "answer": 1,
+      "explanation": "Three outs and the teams switch."
+    },
+    {
+      "prompt": "How long is a normal college game?",
+      "choices": [
+        "Seven innings",
+        "Nine innings",
+        "Ten innings"
+      ],
+      "answer": 1,
+      "explanation": "Nine, unless tied or shortened."
+    },
+    {
+      "prompt": "A batter with two strikes hits an ordinary foul that is not caught. The count:",
+      "choices": [
+        "Strike three",
+        "Stays at two strikes",
+        "Goes to a ball"
+      ],
+      "answer": 1,
+      "explanation": "A foul adds a strike only with fewer than two."
+    },
+    {
+      "prompt": "How many balls make a walk?",
+      "choices": [
+        "Three",
+        "Four",
+        "Five"
+      ],
+      "answer": 1,
+      "explanation": "Four balls send the batter to first."
+    },
+    {
+      "prompt": "A balk gives each runner:",
+      "choices": [
+        "One base",
+        "Two bases",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explanation": "Runners advance one base."
+    },
+    {
+      "prompt": "How far apart are the bases?",
+      "choices": [
+        "60 feet",
+        "90 feet",
+        "100 feet"
+      ],
+      "answer": 1,
+      "explanation": "The infield is a 90-foot square."
+    }
+  ],
+  "cheatSheet": [
+    {
+      "heading": "Basics",
+      "lines": [
+        "9 v 9; most runs wins",
+        "9 innings; 3 outs per half",
+        "Extra innings if tied"
+      ]
+    },
+    {
+      "heading": "Count",
+      "lines": [
+        "4 balls: walk",
+        "3 strikes: out",
+        "Fouls stop at 2 strikes (bunts excepted)"
+      ]
+    },
+    {
+      "heading": "Sizes",
+      "lines": [
+        "Bases 90 ft",
+        "Mound 60 ft 6 in",
+        "Plate 17 in"
+      ]
+    },
+    {
+      "heading": "Outs",
+      "lines": [
+        "Strikeout, caught fly",
+        "Force out, tag out"
+      ]
+    },
+    {
+      "heading": "Watch for",
+      "lines": [
+        "Balk: runners +1",
+        "Pitch clock 20 s",
+        "Infield fly"
+      ]
+    }
+  ],
+  "funFacts": [
+    {
+      "title": "A caught foul tip",
+      "text": "A sharp tip caught straight by the catcher counts as a strike, and the ball stays in play.",
+      "refs": [
+        {
+          "source": "rb",
+          "where": "Rule 2-37"
+        }
+      ]
+    }
+  ]
+}

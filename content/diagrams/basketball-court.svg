@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 960 520" role="img" aria-labelledby="t d">
+<title id="t">Basketball court</title>
+<desc id="d">A 94 by 50 foot court with a center circle and, at each end, a basket, a rectangular lane and a three-point arc.</desc>
+<rect width="940" height="500" fill="#a4662f"/>
+<rect x="2" y="2" width="936" height="496" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M470 2V498" fill="none" stroke="#fff" stroke-width="3"/>
+<circle cx="470" cy="250" r="60" fill="none" stroke="#fff" stroke-width="3"/>
+<g><path d="M0 34H99A221.5 221.5 0 0 1 99 466H0" fill="none" stroke="#fff" stroke-width="3"/><rect x="0" y="190" width="190" height="120" fill="none" stroke="#fff" stroke-width="3"/><circle cx="190" cy="250" r="60" fill="none" stroke="#fff" stroke-width="3"/><path d="M40 220V280" fill="none" stroke="#fff" stroke-width="3"/><circle cx="52.5" cy="250" r="8" fill="none" stroke="#ff8a1f" stroke-width="3"/></g>
+<g transform="translate(940 0) scale(-1 1)"><path d="M0 34H99A221.5 221.5 0 0 1 99 466H0" fill="none" stroke="#fff" stroke-width="3"/><rect x="0" y="190" width="190" height="120" fill="none" stroke="#fff" stroke-width="3"/><circle cx="190" cy="250" r="60" fill="none" stroke="#fff" stroke-width="3"/><path d="M40 220V280" fill="none" stroke="#fff" stroke-width="3"/><circle cx="52.5" cy="250" r="8" fill="none" stroke="#ff8a1f" stroke-width="3"/></g>
+<text x="470" y="480" font-family="sans-serif" font-size="22" text-anchor="middle" fill="#fff">94 ft × 50 ft</text>
+<text x="370" y="45" font-family="sans-serif" font-size="18" text-anchor="middle" fill="#fff">three-point line</text>
+<text x="95" y="215" font-family="sans-serif" font-size="18" text-anchor="middle" fill="#fff">lane</text>
+</svg>

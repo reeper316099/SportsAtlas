@@ -9,6 +9,7 @@ import (
 	"github.com/wailsapp/wails/v2"
 	"github.com/wailsapp/wails/v2/pkg/options"
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
+	"github.com/wailsapp/wails/v2/pkg/options/mac"
 
 	"github.com/reeper316099/SportsAtlas/internal/appinfo"
 	"github.com/reeper316099/SportsAtlas/internal/prefs"
@@ -39,6 +40,9 @@ func main() {
 		MinHeight:   prefs.MinHeight,
 		AssetServer: &assetserver.Options{Assets: assets},
 		Bind:        []any{app},
+		OnStartup:   app.startup,
+		// Without a Mac section Wails greys out the green button, which blocks full screen.
+		Mac: &mac.Options{},
 		OnBeforeClose: func(ctx context.Context) bool {
 			return saveWindow(ctx, path)
 		},

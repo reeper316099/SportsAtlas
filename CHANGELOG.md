@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- New: basketball, soccer and baseball guides checked against official rulebooks, and cheat sheet export as a web page.
+- Fixed: the green full-screen button on macOS was greyed out.
 - New: an original app icon.
 - New: play filters and in-game search, scoring timeline, drive chart and drive path on the field, ball spot and extra badges on plays, clickable win probability chart; venue, conference flag and AP poll on schedule cards.
 - New: season highlights board with "How was this calculated?" drawers, player pages, game comparison and season totals on the schedule.
